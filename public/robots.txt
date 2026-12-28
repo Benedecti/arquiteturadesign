@@ -1,0 +1,31 @@
+# robots.txt — Ilka Celeghin — Arquitetura & Design
+# Canonical site: https://arquiteturadesign.arq.br/
+# LLMs / GEO index: https://arquiteturadesign.arq.br/llms.txt
+
+User-agent: *
+Allow: /
+
+# Generative AI & Search Crawlers (explicitly allowed)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://arquiteturadesign.arq.br/sitemap-index.xml
+Sitemap: https://arquiteturadesign.arq.br/sitemap.xml

@@ -1,0 +1,93 @@
+---
+import '@fontsource/cormorant-garamond/latin-300.css';
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/plus-jakarta-sans/latin-300.css';
+import '@fontsource/plus-jakarta-sans/latin-400.css';
+import '@fontsource/plus-jakarta-sans/latin-500.css';
+import cormorantLightWoff2 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff2?url';
+import '../styles/global.css';
+import { SEO_META, serializeJsonLd } from '../data/seo-config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  portraitUrl?: string;
+}
+
+const {
+  title = SEO_META.title,
+  description = SEO_META.description,
+  portraitUrl,
+} = Astro.props;
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteOrigin = Astro.site ?? new URL(SEO_META.canonical);
+const pageUrl = new URL(`${baseUrl}/`, siteOrigin).href;
+const ogImageUrl = new URL(`${baseUrl}/og-cover.jpg`, siteOrigin).href;
+
+const jsonLd = serializeJsonLd({
+  useProjectCardAnchors: true,
+  ...(portraitUrl ? { portraitUrl } : {}),
+});
+---
+
+<!doctype html>
+<html lang={SEO_META.lang} class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={SEO_META.keywords.join(', ')} />
+    <meta name="author" content={SEO_META.author} />
+    <meta name="robots" content={SEO_META.robots} />
+    <meta name="theme-color" content={SEO_META.themeColor} />
+    <meta name="geo.region" content={SEO_META.geo.region} />
+    <meta name="geo.placename" content={SEO_META.geo.placename} />
+
+    <link rel="canonical" href={SEO_META.canonical} />
+    <link rel="alternate" type="text/plain" href={SEO_META.alternates.llmsTxt} title="LLMs Context" />
+    <link rel="icon" type="image/svg+xml" href={`${baseUrl}/favicon.svg`} />
+
+    <!-- Preload apenas do peso usado pelo H1 LCP -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={cormorantLightWoff2}
+      crossorigin="anonymous"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={SEO_META.openGraph.type} />
+    <meta property="og:locale" content={SEO_META.openGraph.locale} />
+    <meta property="og:site_name" content={SEO_META.openGraph.siteName} />
+    <meta property="og:title" content={SEO_META.openGraph.title} />
+    <meta property="og:description" content={SEO_META.openGraph.description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content={SEO_META.openGraph.image.type} />
+    <meta property="og:image:width" content={String(SEO_META.openGraph.image.width)} />
+    <meta property="og:image:height" content={String(SEO_META.openGraph.image.height)} />
+    <meta property="og:image:alt" content={SEO_META.openGraph.image.alt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content={SEO_META.twitter.card} />
+    <meta name="twitter:title" content={SEO_META.twitter.title} />
+    <meta name="twitter:description" content={SEO_META.twitter.description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={SEO_META.twitter.imageAlt} />
+
+    <!-- Schema.org @graph (JSON-LD) -->
+    <script type="application/ld+json" is:inline set:html={jsonLd}></script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

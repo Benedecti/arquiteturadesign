@@ -1,0 +1,147 @@
+---
+import { buildLightboxPayload } from '../data/portfolio';
+import { CLIENT_CONFIG } from '../data/site';
+
+const lightboxPayload = await buildLightboxPayload();
+---
+
+<dialog
+  id="project-dialog"
+  class="project-dialog"
+  data-surface="dark"
+  aria-modal="true"
+  aria-labelledby="project-dialog-title"
+  data-whatsapp-number={CLIENT_CONFIG.whatsappNumber ?? ''}
+>
+  <header class="sticky top-0 z-20 flex items-center justify-between gap-4 px-[var(--gutter)] h-16 sm:h-[72px] bg-[var(--palette-charcoal)]/95 backdrop-blur-md border-b border-[var(--hairline-dark)] shrink-0">
+    <div class="flex items-center gap-4 min-w-0">
+      <span
+        id="project-dialog-counter"
+        class="micro-label tabular-nums text-[var(--palette-bronze-dark)] shrink-0"
+      >
+        01 / 01
+      </span>
+      <span class="text-[var(--hairline-dark-strong)]" aria-hidden="true">|</span>
+      <span
+        id="project-dialog-category"
+        class="micro-label text-[var(--palette-warm-mist)] truncate"
+      >
+      </span>
+    </div>
+
+    <button
+      type="button"
+      id="project-dialog-close"
+      class="touch-target inline-flex items-center justify-center gap-2 bg-transparent border-0 cursor-pointer text-[var(--palette-alabaster)] px-2 -mr-2 shrink-0 hover:text-[var(--palette-bronze-dark)] transition-colors"
+      aria-label="Fechar galeria do projeto"
+    >
+      <span class="micro-label hidden sm:inline">Fechar</span>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <line x1="2" y1="2" x2="16" y2="16" stroke="currentColor" stroke-width="1.25" />
+        <line x1="16" y1="2" x2="2" y2="16" stroke="currentColor" stroke-width="1.25" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="editorial-container py-8 sm:py-10 lg:py-12 flex-1 flex flex-col justify-between gap-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-8 flex flex-col gap-4">
+        <div
+          id="project-dialog-stage"
+          class="relative w-full min-h-[45svh] max-h-[70svh] bg-[var(--palette-charcoal-elev)] border border-[var(--hairline-dark)] flex items-center justify-center overflow-hidden"
+        >
+          <div id="project-dialog-media" class="w-full h-full flex items-center justify-center p-2 sm:p-4"></div>
+
+          <button
+            type="button"
+            id="project-dialog-prev"
+            class="touch-target absolute inset-y-0 start-0 my-auto ml-2 sm:ml-4 h-11 w-11 rounded-full bg-[var(--palette-charcoal)]/85 border border-[var(--hairline-dark-strong)] text-[var(--palette-alabaster)] flex items-center justify-center cursor-pointer hover:border-[var(--palette-bronze-dark)] hover:text-[var(--palette-bronze-dark)] transition-colors"
+            aria-label="Foto anterior"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M11 3L5 9L11 15" stroke="currentColor" stroke-width="1.4" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="project-dialog-next"
+            class="touch-target absolute inset-y-0 end-0 my-auto mr-2 sm:mr-4 h-11 w-11 rounded-full bg-[var(--palette-charcoal)]/85 border border-[var(--hairline-dark-strong)] text-[var(--palette-alabaster)] flex items-center justify-center cursor-pointer hover:border-[var(--palette-bronze-dark)] hover:text-[var(--palette-bronze-dark)] transition-colors"
+            aria-label="Próxima foto"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M7 3L13 9L7 15" stroke="currentColor" stroke-width="1.4" />
+            </svg>
+          </button>
+        </div>
+
+        <p
+          id="project-dialog-caption"
+          class="text-[0.875rem] leading-[1.5] text-[var(--palette-warm-mist)] m-0 min-h-[1.5rem]"
+        ></p>
+
+        <div
+          id="project-dialog-thumbs"
+          class="flex gap-2 overflow-x-auto pb-2"
+          aria-label="Miniaturas do projeto"
+        ></div>
+      </div>
+
+      <aside class="lg:col-span-4 flex flex-col gap-6 lg:sticky lg:top-24">
+        <div class="flex flex-col gap-2">
+          <p
+            id="project-dialog-subtitle"
+            class="micro-label text-[var(--palette-bronze-dark)] m-0"
+          ></p>
+          <h2
+            id="project-dialog-title"
+            class="font-display font-light text-[clamp(2rem,1.4rem+1.6vw,2.75rem)] leading-[1.1] tracking-[-0.02em] text-[var(--palette-alabaster)] m-0"
+          ></h2>
+        </div>
+
+        <p
+          id="project-dialog-description"
+          class="body-prose text-[var(--palette-warm-mist)] m-0"
+        ></p>
+
+        <dl
+          id="project-dialog-specs"
+          class="m-0 border-t border-[var(--hairline-dark)]"
+        ></dl>
+
+        <div class="flex flex-col gap-3 pt-2">
+          <a
+            id="project-dialog-whatsapp"
+            class="btn-solid-bronze-dark w-full"
+            hidden={!CLIENT_CONFIG.whatsappNumber}
+            rel={CLIENT_CONFIG.whatsappNumber ? 'noopener noreferrer' : undefined}
+            target={CLIENT_CONFIG.whatsappNumber ? '_blank' : undefined}
+          >
+            <span>Conversar no WhatsApp</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <button
+            type="button"
+            id="project-dialog-inquire"
+            class="btn-solid-bronze-dark w-full"
+          >
+            <span>Consultar sobre este projeto</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <p class="text-[0.75rem] text-[var(--palette-muted-ash)] m-0">
+            Use as setas <kbd class="px-1.5 py-0.5 border border-[var(--hairline-dark-strong)] text-[0.75rem]">←</kbd> <kbd class="px-1.5 py-0.5 border border-[var(--hairline-dark-strong)] text-[0.75rem]">→</kbd> ou <kbd class="px-1.5 py-0.5 border border-[var(--hairline-dark-strong)] text-[0.75rem]">Esc</kbd> para navegar.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</dialog>
+
+<script
+  type="application/json"
+  id="portfolio-data"
+  is:inline
+  set:html={JSON.stringify(lightboxPayload)}
+></script>

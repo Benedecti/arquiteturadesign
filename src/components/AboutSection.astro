@@ -1,0 +1,88 @@
+---
+import { getImage } from 'astro:assets';
+import portraitImage from '../assets/sobre/ilka-celeghin-retrato.jpg';
+import { SITE_DATA } from '../data/site';
+
+const { about } = SITE_DATA;
+
+const [avifPortrait, webpPortrait, jpgPortrait] = await Promise.all([
+  getImage({ src: portraitImage, width: 280, format: 'avif', quality: 58 }),
+  getImage({ src: portraitImage, width: 280, format: 'webp', quality: 82 }),
+  getImage({ src: portraitImage, width: 280, format: 'jpeg', quality: 84 }),
+]);
+---
+
+<section
+  id="sobre"
+  data-surface="light"
+  class="section-pad below-fold-section"
+>
+  <div class="editorial-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-[var(--grid-gap)] items-center">
+      <div class="lg:col-span-5 flex justify-center lg:justify-start" data-reveal>
+        <figure class="m-0 w-full max-w-[380px] bg-[var(--palette-limestone)] p-6 sm:p-10 border border-[var(--hairline-light)] flex flex-col items-center gap-5">
+          <div
+            class="w-full max-w-[280px] aspect-square overflow-hidden bg-[var(--palette-ivory)] border border-[var(--hairline-light)]"
+          >
+            <div data-parallax-portrait class="w-full h-full will-change-transform">
+              <picture class="block w-full h-full">
+                <source type="image/avif" srcset={avifPortrait.src} />
+                <source type="image/webp" srcset={webpPortrait.src} />
+                <img
+                  src={jpgPortrait.src}
+                  width="280"
+                  height="280"
+                  alt={about.portrait.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-top scale-[1.08]"
+                />
+              </picture>
+            </div>
+          </div>
+
+          <figcaption class="w-full max-w-[280px] pt-3 border-t border-[var(--hairline-light)] flex items-baseline justify-between gap-3">
+            <span class="micro-label text-[var(--palette-ink)]">{about.title}</span>
+            <span class="text-[0.75rem] text-[var(--palette-slate)] tabular-nums">FAU 1985</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="lg:col-span-6 lg:col-start-7 flex flex-col gap-6" data-reveal>
+        <div class="flex flex-col gap-3">
+          <p class="micro-label text-[var(--palette-bronze-light)] m-0">
+            03 / {about.eyebrow}
+          </p>
+          <h2 class="heading-section text-[var(--palette-ink)]">
+            {about.title}
+          </h2>
+        </div>
+
+        <p class="font-display italic font-light text-[clamp(1.5rem,1.2rem+0.9vw,2rem)] leading-[1.28] text-[var(--palette-ink)] m-0 max-w-[34ch]">
+          {about.lead}
+        </p>
+
+        <div class="flex flex-col gap-4">
+          {about.paragraphs.map((para) => (
+            <p class="body-prose text-[var(--palette-slate)] m-0">
+              {para}
+            </p>
+          ))}
+        </div>
+
+        <dl class="m-0 pt-4 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-[var(--hairline-light)]">
+          {about.credentials.map((cred) => (
+            <div class="flex flex-col gap-1">
+              <dt class="micro-label text-[var(--palette-bronze-light)]">
+                {cred.label}
+              </dt>
+              <dd class="m-0 text-[0.9375rem] leading-[1.45] text-[var(--palette-ink)]">
+                {cred.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1269 @@
+{
+  "brand": {
+    "studio_name": "Arquitetura & Design",
+    "monogram": "A&D",
+    "architect_name": "Ilka Celeghin",
+    "architect_name_note": "Confirmar com o cliente se deve manter \"Ilka Celeghin\" (como no Wix original) ou adotar \"Ilka Benedecti\" (mencionado no brief/subdomínio).",
+    "location_short": "Santos, SP",
+    "domain": "https://arquiteturadesign.arq.br",
+    "tagline": "Arquitetura, interiores e design guiados por sonho, função e permanência."
+  },
+  "seo": {
+    "title": "Ilka Celeghin — Arquitetura & Design | Santos, SP",
+    "description": "Escritório de arquitetura e design de interiores em Santos, SP. Formada pela FAU Santos em 1985, Ilka Celeghin assina projetos residenciais, escritórios e clínicas com estética, conforto e viabilidade.",
+    "keywords": [
+      "arquiteta em Santos",
+      "escritório de arquitetura em Santos",
+      "design de interiores Santos",
+      "Ilka Celeghin",
+      "arquitetura residencial Santos",
+      "arquitetura corporativa Santos",
+      "projeto de consultório Santos",
+      "FAU Santos"
+    ],
+    "og_image_hint": "/home/antigravity/extraction/raw-assets/hero/guggenheim-hero.jpg"
+  },
+  "navigation": {
+    "items": [
+      {
+        "label": "Início",
+        "href": "#inicio"
+      },
+      {
+        "label": "Projetos",
+        "href": "#projetos"
+      },
+      {
+        "label": "Serviços",
+        "href": "#servicos"
+      },
+      {
+        "label": "Arquiteta",
+        "href": "#sobre"
+      },
+      {
+        "label": "FAQ",
+        "href": "#faq"
+      },
+      {
+        "label": "Contato",
+        "href": "#contato"
+      }
+    ],
+    "cta": {
+      "label": "Agendar conversa",
+      "href": "#contato"
+    }
+  },
+  "hero": {
+    "eyebrow": "Santos · São Paulo · Desde 1985",
+    "h1": "Arquitetura & Design",
+    "subtitle": "Ilka Celeghin",
+    "lead": "Espaços residenciais, corporativos e clínicas desenhados para unir estética atemporal, conforto humano e viabilidade real.",
+    "primary_cta": {
+      "label": "Explorar portfólio",
+      "href": "#projetos"
+    },
+    "secondary_cta": {
+      "label": "Iniciar uma conversa",
+      "href": "#contato"
+    },
+    "scroll_cue": "Role para descobrir",
+    "image": {
+      "path": "/home/antigravity/extraction/raw-assets/hero/guggenheim-hero.jpg",
+      "width": 1800,
+      "height": 1198,
+      "alt": "Vista monocromática em espiral do interior do Museu Solomon Robert Guggenheim, em Nova York",
+      "credit": "Museu Solomon Robert Guggenheim, New York City, NY — US (referência arquitetônica do site original)"
+    }
+  },
+  "manifesto": {
+    "eyebrow": "Manifesto",
+    "quote": "Arquitetura é sempre sonho e função, a expressão de uma utopia e o instrumento da conveniência.",
+    "attribution": "Roland Barthes & André Martin, La Tour Eiffel, 1964",
+    "statement": "Cada projeto começa como uma imersão silenciosa em um novo modo de viver — traduzindo desejo, conforto, sustentabilidade e rigor técnico em espaços que atravessam o tempo.",
+    "pillars_inline": [
+      "Arquitetura",
+      "Interiores",
+      "Design"
+    ]
+  },
+  "portfolio": {
+    "eyebrow": "Portfólio Selecionado",
+    "title": "Ambientes concebidos sob medida",
+    "intro": "Uma curadoria de trabalhos residenciais, escritórios corporativos e espaços de saúde que refletem o diálogo contínuo entre arquitetura, interiores e design.",
+    "disclaimer_specs": "Nota factual: os registros originais do portfólio Wix não trazem metragem (m²), ano de conclusão ou nomes de clientes — por rigor editorial, apenas informações confirmadas são exibidas.",
+    "categories": [
+      {
+        "id": "todos",
+        "label": "Todos",
+        "count": 8
+      },
+      {
+        "id": "residencias",
+        "label": "Residências",
+        "count": 5
+      },
+      {
+        "id": "escritorios",
+        "label": "Escritórios",
+        "count": 1
+      },
+      {
+        "id": "consultorios",
+        "label": "Clínicas e Consultórios",
+        "count": 2
+      }
+    ],
+    "projects": [
+      {
+        "slug": "residencia-living-integrado",
+        "category": "residencias",
+        "category_label": "Residências",
+        "title": "Living Integrado & Sala de Jantar",
+        "subtitle": "Residência · Convivência, Madeira e Luz Natural",
+        "featured": true,
+        "layout_hint": "wide-lead",
+        "summary": "Estar e jantar conectados em um mesmo gesto acolhedor. Tons amadeirados, fibras naturais, iluminação quente e integração com a varanda desenham um espaço feito para receber com calma e permanência.",
+        "description": "Neste conjunto residencial extraído do portfólio de Ilka Celeghin, a área social privilegia a fluidez entre estar, jantar e terraço. O mobiliário de linhas calmas, os acabamentos em madeira e fibra natural, o forro trabalhado e o plano de luz difusa criam uma atmosfera íntima e contemporânea, equilibrando estética e conforto no cotidiano.",
+        "specs": {
+          "tipologia": "Residencial — Área Social (Living e Jantar)",
+          "ambientes": [
+            "Sala de Estar",
+            "Sala Living",
+            "Sala de Jantar"
+          ],
+          "localizacao": null,
+          "area_m2": null,
+          "ano": null,
+          "cliente": null,
+          "notas_factuais": "Metragem, ano, endereço da obra e nome do projeto não foram informados no site Wix original."
+        },
+        "cover": {
+          "uri": "82eb23_677439c27fc256836b36c29c3d9ad28a.png",
+          "id": "82eb23_677439c27fc256836b36c29c3d9ad28a",
+          "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/05-sala-living-projeto-de-decoracao-de-sala-l-677439c2.png",
+          "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/05-sala-living-projeto-de-decoracao-de-sala-l-677439c2.png",
+          "width": 900,
+          "height": 600,
+          "orientation": "landscape",
+          "had_alpha_padding": true,
+          "alt": "Sala living integrada à sala de jantar com varanda ao fundo, mobiliário em madeira e iluminação quente",
+          "caption": "Vista ampla do living integrado à sala de jantar e à varanda.",
+          "role": "cover",
+          "original_wix_title": "Projetos Residenciais - Sala Living",
+          "original_wix_description": "Projeto de decoração de Sala Living da Designer e Arquiteta Ilka Celeghin de santos"
+        },
+        "photos": [
+          {
+            "uri": "82eb23_677439c27fc256836b36c29c3d9ad28a.png",
+            "id": "82eb23_677439c27fc256836b36c29c3d9ad28a",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/05-sala-living-projeto-de-decoracao-de-sala-l-677439c2.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/05-sala-living-projeto-de-decoracao-de-sala-l-677439c2.png",
+            "width": 900,
+            "height": 600,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Sala living integrada à sala de jantar com varanda ao fundo e iluminação indireta",
+            "caption": "Living integrado à sala de jantar com conexão direta à varanda.",
+            "role": "cover",
+            "original_wix_title": "Projetos Residenciais - Sala Living",
+            "original_wix_description": "Projeto de decoração de Sala Living da Designer e Arquiteta Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_10cb7fc7ef23ed53ed588f27601da077.png",
+            "id": "82eb23_10cb7fc7ef23ed53ed588f27601da077",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/01-sala-de-estar-decoracao-de-sala-da-arquitet-10cb7fc7.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/01-sala-de-estar-decoracao-de-sala-da-arquitet-10cb7fc7.png",
+            "width": 799,
+            "height": 791,
+            "orientation": "square",
+            "had_alpha_padding": false,
+            "alt": "Detalhe da sala de estar com mesa de centro espelhada, taças e poltrona estofada em tons quentes",
+            "caption": "Sala de estar — diálogo entre mesa de centro, taças e estofados em tons terrosos.",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residencias - Sala de Estar",
+            "original_wix_description": "Decoração de Sala da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_e36c276e9f4fd7623d3f88f642041017.jpg",
+            "id": "82eb23_e36c276e9f4fd7623d3f88f642041017",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/03-sala-de-jantar-decoracao-de-sala-de-jantar-da-e36c276e.jpg",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/03-sala-de-jantar-decoracao-de-sala-de-jantar-da-e36c276e.jpg",
+            "width": 800,
+            "height": 800,
+            "orientation": "square",
+            "had_alpha_padding": false,
+            "alt": "Sala de jantar com mesa de vidro, cadeiras em fibra natural e tela floral em tons quentes",
+            "caption": "Sala de jantar — cadeiras em fibra natural, mesa escura e iluminação âmbar.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Residenciai - Sala de Jantar",
+            "original_wix_description": "Decoração de Sala de Jantar da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_d3810e7b8a9bf77484e2c613bd3816ec.png",
+            "id": "82eb23_d3810e7b8a9bf77484e2c613bd3816ec",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/09-sala-detalhe-da-decoracao-de-sala-d-d3810e7b.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/09-sala-detalhe-da-decoracao-de-sala-d-d3810e7b.png",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": true,
+            "alt": "Ângulo vertical da sala de estar destacando mesa de centro, tapete texturizado e área de TV",
+            "caption": "Eixo visual da sala de estar até o painel de TV.",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residenciais - Sala",
+            "original_wix_description": "Detalhe da Decoração de Sala da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_6eb2cbc023323a4e15cb2a6e1ecbb64e.jpg",
+            "id": "82eb23_6eb2cbc023323a4e15cb2a6e1ecbb64e",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/11-sala-decoracao-de-sala-da-arquitet-6eb2cbc0.jpg",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/11-sala-decoracao-de-sala-da-arquitet-6eb2cbc0.jpg",
+            "width": 500,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": false,
+            "alt": "Enquadramento vertical do living com varanda envidraçada e lustre de cristal ao fundo",
+            "caption": "Profundidade do living em direção à varanda e ao jantar.",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residenciais - Sala",
+            "original_wix_description": "Decoração de Sala da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          }
+        ]
+      },
+      {
+        "slug": "escritorio-corporativo",
+        "category": "escritorios",
+        "category_label": "Escritórios",
+        "title": "Escritório Corporativo Completo",
+        "subtitle": "Escritórios · Precisão Funcional, Vidro e Grafite",
+        "featured": true,
+        "layout_hint": "tall-offset",
+        "summary": "Um percurso arquitetônico pensado para ritmo de trabalho, acolhimento e clareza espacial: recepção curva em vidro, salas executivas, reunião, copa e pausa.",
+        "description": "A série corporativa reúne os diferentes núcleos de um escritório planejado de ponta a ponta. A bancada curva da recepção, a transparência do vidro emoldurado em grafite, a marcenaria sob medida e a distinção clara entre espera, trabalho, reunião, copa e relaxamento traduzem a abordagem técnico-econômica e estética da arquiteta.",
+        "specs": {
+          "tipologia": "Corporativo — Escritório Completo",
+          "ambientes": [
+            "Recepção",
+            "Sala de Espera",
+            "Sala Executiva",
+            "Ambiente de Trabalho",
+            "Sala de Reuniões",
+            "Copa",
+            "Sala de Relaxamento",
+            "Ambiente Privado"
+          ],
+          "localizacao": null,
+          "area_m2": null,
+          "ano": null,
+          "cliente": null,
+          "notas_factuais": "Metragem, ano, endereço da obra e nome do cliente não foram informados no site Wix original."
+        },
+        "cover": {
+          "uri": "82eb23_a540d09527c90dff217dff773718e729.png",
+          "id": "82eb23_a540d09527c90dff217dff773718e729",
+          "path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/01-recepcao-a540d095.png",
+          "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/01-recepcao-a540d095.png",
+          "width": 800,
+          "height": 800,
+          "orientation": "square",
+          "had_alpha_padding": false,
+          "alt": "Recepção curva de escritório com divisória em vidro, esquadria escura e marcenaria clara sob medida",
+          "caption": "Recepção principal — bancada curva em contraste com a divisória em vidro.",
+          "role": "cover",
+          "original_wix_title": "Projeto Arquitetura Escritório",
+          "original_wix_description": "Recepção"
+        },
+        "photos": [
+          {
+            "uri": "82eb23_a540d09527c90dff217dff773718e729.png",
+            "id": "82eb23_a540d09527c90dff217dff773718e729",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/01-recepcao-a540d095.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/01-recepcao-a540d095.png",
+            "width": 800,
+            "height": 800,
+            "orientation": "square",
+            "had_alpha_padding": false,
+            "alt": "Recepção curva de escritório com divisória em vidro e marcenaria planejada",
+            "caption": "Recepção.",
+            "role": "cover",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Recepção"
+          },
+          {
+            "uri": "82eb23_d297ec1337a7980555fa3eaf00b55023.png",
+            "id": "82eb23_d297ec1337a7980555fa3eaf00b55023",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/06-detalhe-da-recepcao-d297ec13.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/06-detalhe-da-recepcao-d297ec13.png",
+            "width": 900,
+            "height": 720,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Outro ângulo da recepção destacando bancada escura curva e armários suspensos brancos",
+            "caption": "Detalhe da recepção.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Detalhe da recepção"
+          },
+          {
+            "uri": "82eb23_720fd40531703091936ab17a6888cec9.png",
+            "id": "82eb23_720fd40531703091936ab17a6888cec9",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/03-sala-de-espera-720fd405.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/03-sala-de-espera-720fd405.png",
+            "width": 800,
+            "height": 800,
+            "orientation": "square",
+            "had_alpha_padding": false,
+            "alt": "Sala de espera de escritório com poltronas pretas e obras em tons terrosos e verdes",
+            "caption": "Sala de espera.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Sala de espera"
+          },
+          {
+            "uri": "82eb23_5c0e462d15af582a594016fcd3ce6bdb.png",
+            "id": "82eb23_5c0e462d15af582a594016fcd3ce6bdb",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/07-detalhe-da-sala-de-espera-5c0e462d.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/07-detalhe-da-sala-de-espera-5c0e462d.png",
+            "width": 900,
+            "height": 617,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Vista horizontal da sala de espera com três poltronas pretas e mesa lateral de vidro",
+            "caption": "Detalhe da sala de espera.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Detalhe da sala de espera"
+          },
+          {
+            "uri": "82eb23_d160dcecacd5776e5e0de3abcaa34283.png",
+            "id": "82eb23_d160dcecacd5776e5e0de3abcaa34283",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/14-outro-angulo-da-sala-de-espera-d160dcec.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/14-outro-angulo-da-sala-de-espera-d160dcec.png",
+            "width": 900,
+            "height": 664,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Outro ângulo da sala de espera voltado para a porta de acesso do escritório",
+            "caption": "Outro ângulo da sala de espera.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Outro Ângulo da sala de espera"
+          },
+          {
+            "uri": "82eb23_272b2ed532de28b14edc3ff8b078596d.png",
+            "id": "82eb23_272b2ed532de28b14edc3ff8b078596d",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/02-sala-executiva-272b2ed5.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/02-sala-executiva-272b2ed5.png",
+            "width": 900,
+            "height": 600,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Sala executiva com mesa escura, cadeiras ergonômicas e persiana horizontal",
+            "caption": "Sala executiva.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Sala Executiva"
+          },
+          {
+            "uri": "82eb23_e99d203ae856c486c46143a5e6696d77.png",
+            "id": "82eb23_e99d203ae856c486c46143a5e6696d77",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/11-sala-executiva-e99d203a.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/11-sala-executiva-e99d203a.png",
+            "width": 900,
+            "height": 600,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Sala executiva vista da porta, mostrando mesa em tom escuro, parede cinza-taupe e iluminação embutida",
+            "caption": "Sala executiva — segundo ângulo.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Sala Executiva"
+          },
+          {
+            "uri": "82eb23_f3b618e8814b806299536cec70edbc33.png",
+            "id": "82eb23_f3b618e8814b806299536cec70edbc33",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/04-detalhe-decorativo-f3b618e8.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/04-detalhe-decorativo-f3b618e8.png",
+            "width": 900,
+            "height": 711,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Nicho iluminado com spots embutidos exibindo certificados emoldurados e arranjos",
+            "caption": "Detalhe decorativo — nicho iluminado.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Detalhe decorativo"
+          },
+          {
+            "uri": "82eb23_b2e8a8e67625e30d79c027fcebfbdcfc.png",
+            "id": "82eb23_b2e8a8e67625e30d79c027fcebfbdcfc",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/05-ambiente-de-trabalho-b2e8a8e6.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/05-ambiente-de-trabalho-b2e8a8e6.png",
+            "width": 900,
+            "height": 670,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Ambiente de trabalho com bancada escura, armários suspensos brancos e visor interno em vidro",
+            "caption": "Ambiente de trabalho.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Ambiente de trabalho"
+          },
+          {
+            "uri": "82eb23_e144d26eef92f4136e3a03e37001cad3.png",
+            "id": "82eb23_e144d26eef92f4136e3a03e37001cad3",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/09-sala-de-reunioes-e144d26e.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/09-sala-de-reunioes-e144d26e.png",
+            "width": 900,
+            "height": 600,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Sala de reuniões com mesa de vidro, cadeiras de tela preta e marcenaria branca ao fundo",
+            "caption": "Sala de reuniões.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Sala de Reuniões"
+          },
+          {
+            "uri": "82eb23_2b200193ae0b96db2a2defc23b928f85.png",
+            "id": "82eb23_2b200193ae0b96db2a2defc23b928f85",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/08-copa-2b200193.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/08-copa-2b200193.png",
+            "width": 900,
+            "height": 600,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Copa integrada do escritório com mesa de vidro, marcenaria branca e objetos circulares na parede",
+            "caption": "Copa.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Copa"
+          },
+          {
+            "uri": "82eb23_a92983598d5d8e653da50f0064698944.png",
+            "id": "82eb23_a92983598d5d8e653da50f0064698944",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/10-detalhe-da-copa-a9298359.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/10-detalhe-da-copa-a9298359.png",
+            "width": 899,
+            "height": 600,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Outro ângulo da copa destacando bancada clara, refrigerador em inox e parede listrada",
+            "caption": "Detalhe da copa.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Detalhe da Copa"
+          },
+          {
+            "uri": "82eb23_59686c6924c28cd8c26f2c14838b72f8.png",
+            "id": "82eb23_59686c6924c28cd8c26f2c14838b72f8",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/12-detalhe-copa-59686c69.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/12-detalhe-copa-59686c69.png",
+            "width": 899,
+            "height": 600,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Close da cozinha de apoio com coifa, bancada em granito claro e armários planejados",
+            "caption": "Detalhe da copa — bancada de apoio.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Detalhe Copa"
+          },
+          {
+            "uri": "82eb23_773fa7d164e41618316c518fa3af68af.png",
+            "id": "82eb23_773fa7d164e41618316c518fa3af68af",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/13-sala-de-relaxamento-773fa7d1.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/13-sala-de-relaxamento-773fa7d1.png",
+            "width": 900,
+            "height": 600,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Sala de relaxamento com sofá claro, móvel planejado em madeira clara e TV",
+            "caption": "Sala de relaxamento.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Sala de Relaxamento"
+          },
+          {
+            "uri": "82eb23_52b5d1fba707664dd09ea5de957be7f9.png",
+            "id": "82eb23_52b5d1fba707664dd09ea5de957be7f9",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/escritorios/15-ambiente-privado-52b5d1fb.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/escritorios/15-ambiente-privado-52b5d1fb.png",
+            "width": 899,
+            "height": 600,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Ambiente privado com marcenaria clara, acesso ao banheiro e ponto de TV",
+            "caption": "Ambiente privado.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Arquitetura Escritório",
+            "original_wix_description": "Ambiente Privado"
+          }
+        ]
+      },
+      {
+        "slug": "clinica-recepcao-atendimento",
+        "category": "consultorios",
+        "category_label": "Clínicas e Consultórios",
+        "title": "Clínica — Recepção, Espera & Atendimento",
+        "subtitle": "Clínicas & Consultórios · Acolhimento e Sobriedade",
+        "featured": true,
+        "layout_hint": "square-editorial",
+        "summary": "Projetada para acalmar a experiência de espera: papel de parede texturizado, marcenaria curva em madeira clara, vidro e iluminação acolhedora conduzem o paciente com serenidade.",
+        "description": "Espaços de saúde pedem equilíbrio delicado entre rigor funcional e conforto humano. A recepção curva revestida em lâmina de madeira clara e vidro, as salas de espera em paleta quente e a sala de atendimento privativa criam uma atmosfera tranquila, organizada e atemporal.",
+        "specs": {
+          "tipologia": "Clínica / Consultório — Recepção, Espera e Sala de Atendimento",
+          "ambientes": [
+            "Recepção",
+            "Sala de Espera",
+            "Escritório / Sala de Consulta"
+          ],
+          "localizacao": null,
+          "area_m2": null,
+          "ano": null,
+          "cliente": null,
+          "notas_factuais": "Metragem, ano, endereço da obra e nome da clínica não foram informados no site Wix original."
+        },
+        "cover": {
+          "uri": "82eb23_6c93c3e61f6fb4d3420bfe4552833399.jpg",
+          "id": "82eb23_6c93c3e61f6fb4d3420bfe4552833399",
+          "path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/03-decoracao-da-sala-de-espera-6c93c3e6.jpg",
+          "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/03-decoracao-da-sala-de-espera-6c93c3e6.jpg",
+          "width": 800,
+          "height": 800,
+          "orientation": "square",
+          "had_alpha_padding": false,
+          "alt": "Sala de espera de clínica com poltronas em couro escuro, papel de parede texturizado bege e gravuras arquitetônicas",
+          "caption": "Sala de espera — paleta mineral suave, couro escuro e gravuras arquitetônicas.",
+          "role": "cover",
+          "original_wix_title": "Projetos de Consultório",
+          "original_wix_description": "Decoração da sala de espera"
+        },
+        "photos": [
+          {
+            "uri": "82eb23_6c93c3e61f6fb4d3420bfe4552833399.jpg",
+            "id": "82eb23_6c93c3e61f6fb4d3420bfe4552833399",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/03-decoracao-da-sala-de-espera-6c93c3e6.jpg",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/03-decoracao-da-sala-de-espera-6c93c3e6.jpg",
+            "width": 800,
+            "height": 800,
+            "orientation": "square",
+            "had_alpha_padding": false,
+            "alt": "Sala de espera de clínica com poltronas em couro escuro e papel de parede texturizado",
+            "caption": "Decoração da sala de espera.",
+            "role": "cover",
+            "original_wix_title": "Projetos de Consultório",
+            "original_wix_description": "Decoração da sala de espera"
+          },
+          {
+            "uri": "82eb23_847b91500ac00ff3895299bcfca802f9.png",
+            "id": "82eb23_847b91500ac00ff3895299bcfca802f9",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/consultorios/08-decoracao-da-recepcao-847b9150.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/08-decoracao-da-recepcao-847b9150.png",
+            "width": 899,
+            "height": 600,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Balcão curvo de recepção de clínica com tampo de vidro e marcenaria em madeira clara",
+            "caption": "Recepção — posto de atendimento.",
+            "role": "gallery",
+            "original_wix_title": "Projetos de Consultório",
+            "original_wix_description": "Decoração da recepção"
+          },
+          {
+            "uri": "82eb23_2c66709b6878776980b5841ebcfaea7c.png",
+            "id": "82eb23_2c66709b6878776980b5841ebcfaea7c",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/consultorios/05-decoracao-da-recepcao-2c66709b.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/05-decoracao-da-recepcao-2c66709b.png",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": true,
+            "alt": "Vista frontal da bancada da recepção em madeira listrada horizontalmente com detalhe em vidro",
+            "caption": "Decoração da recepção.",
+            "role": "gallery",
+            "original_wix_title": "Projetos de Consultório",
+            "original_wix_description": "Decoração da recepção"
+          },
+          {
+            "uri": "82eb23_9e91d7c5e7ee5645a0d8ebf1ff61b9d8.png",
+            "id": "82eb23_9e91d7c5e7ee5645a0d8ebf1ff61b9d8",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/consultorios/06-detalhe-da-decoracao-da-recepc-9e91d7c5.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/06-detalhe-da-decoracao-da-recepc-9e91d7c5.png",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": true,
+            "alt": "Enquadramento vertical da recepção curva com teto rebaixado em gesso e spots embutidos",
+            "caption": "Detalhe da decoração da recepção.",
+            "role": "gallery",
+            "original_wix_title": "Projetos de Consultório",
+            "original_wix_description": "Detalhe da Decoração da recepção"
+          },
+          {
+            "uri": "82eb23_4c3ee5b8107f0633fb4374cd9edf5aeb.png",
+            "id": "82eb23_4c3ee5b8107f0633fb4374cd9edf5aeb",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/09-detalhe-da-decoracao-da-sala-e-4c3ee5b8.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/09-detalhe-da-decoracao-da-sala-e-4c3ee5b8.png",
+            "width": 800,
+            "height": 800,
+            "orientation": "square",
+            "had_alpha_padding": false,
+            "alt": "Detalhe da sala de espera com poltrona escura, planta em vaso alto, aparador de madeira e TV",
+            "caption": "Detalhe da decoração da sala de espera.",
+            "role": "gallery",
+            "original_wix_title": "Projetos de Consultório",
+            "original_wix_description": "Detalhe da Decoração da sala espera"
+          },
+          {
+            "uri": "82eb23_db53e7f12e0188b22c588fa76be6f631.png",
+            "id": "82eb23_db53e7f12e0188b22c588fa76be6f631",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/consultorios/07-decoracao-do-escritorio-db53e7f1.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/07-decoracao-do-escritorio-db53e7f1.png",
+            "width": 899,
+            "height": 600,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Sala de atendimento/escritório em madeira clara, tampo de vidro e quadro abstrato",
+            "caption": "Decoração do escritório / sala de consulta.",
+            "role": "gallery",
+            "original_wix_title": "Projetos de Consultório",
+            "original_wix_description": "Decoração do escritório"
+          },
+          {
+            "uri": "82eb23_3983a9a49b4ebb44ebf85cd2a4915068.png",
+            "id": "82eb23_3983a9a49b4ebb44ebf85cd2a4915068",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/consultorios/10-detalhe-da-decoracao-do-escrit-3983a9a4.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/10-detalhe-da-decoracao-do-escrit-3983a9a4.png",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": true,
+            "alt": "Vista oposta do escritório destacando armários superiores com portas de vidro e bancada em L",
+            "caption": "Detalhe da decoração do escritório.",
+            "role": "gallery",
+            "original_wix_title": "Projetos de Consultório",
+            "original_wix_description": "Detalhe da Decoração do escritório"
+          },
+          {
+            "uri": "82eb23_c361fad01bf5786605dc24b3f79b9c6e.png",
+            "id": "82eb23_c361fad01bf5786605dc24b3f79b9c6e",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/consultorios/11-detalhe-da-decoracao-do-escrit-c361fad0.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/11-detalhe-da-decoracao-do-escrit-c361fad0.png",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": true,
+            "alt": "Enquadramento vertical da sala de atendimento com armário alto em madeira clara",
+            "caption": "Detalhe da decoração do escritório — ângulo vertical.",
+            "role": "gallery",
+            "original_wix_title": "Projetos de Consultório",
+            "original_wix_description": "Detalhe da Decoração do escritório"
+          }
+        ]
+      },
+      {
+        "slug": "residencia-sala-terrosa",
+        "category": "residencias",
+        "category_label": "Residências",
+        "title": "Sala de Estar em Tons Terrosos",
+        "subtitle": "Residência · Fibras Naturais e Iluminação Cênica",
+        "featured": true,
+        "layout_hint": "square-secondary",
+        "summary": "Paleta monocromática em areia, tabaco e fibras trançadas. Texturas orgânicas, luminária escultórica e lustre delicado equilibram calor visual e rigor formal.",
+        "description": "Composição residencial guiada por materiais táteis: poltrona em fibra natural trançada, recamier estofado em tecido de padrão sutil, painel circular em madeira esculpida e luminária vertical de chão. A iluminação cênica valoriza as camadas terrosas do ambiente.",
+        "specs": {
+          "tipologia": "Residencial — Sala de Estar",
+          "ambientes": [
+            "Sala de Estar"
+          ],
+          "localizacao": null,
+          "area_m2": null,
+          "ano": null,
+          "cliente": null,
+          "notas_factuais": "Metragem, ano, endereço da obra e nome do projeto não foram informados no site Wix original."
+        },
+        "cover": {
+          "uri": "82eb23_3c1c784181fd3588177fe0125f32ba75.png",
+          "id": "82eb23_3c1c784181fd3588177fe0125f32ba75",
+          "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/17-sala-decoracao-de-sala-da-arquitet-3c1c7841.png",
+          "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/17-sala-decoracao-de-sala-da-arquitet-3c1c7841.png",
+          "width": 800,
+          "height": 800,
+          "orientation": "square",
+          "had_alpha_padding": false,
+          "alt": "Sala de estar em tons neutros e terrosos com sofá bege, recamier, luminária escultórica e escultura circular de madeira na parede",
+          "caption": "Estar monocromático — fibras naturais, escultura em madeira e luz quente.",
+          "role": "cover",
+          "original_wix_title": "Projetos Residenciais - Sala",
+          "original_wix_description": "Decoração de Sala da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+        },
+        "photos": [
+          {
+            "uri": "82eb23_3c1c784181fd3588177fe0125f32ba75.png",
+            "id": "82eb23_3c1c784181fd3588177fe0125f32ba75",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/17-sala-decoracao-de-sala-da-arquitet-3c1c7841.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/17-sala-decoracao-de-sala-da-arquitet-3c1c7841.png",
+            "width": 800,
+            "height": 800,
+            "orientation": "square",
+            "had_alpha_padding": false,
+            "alt": "Sala de estar em tons bege e terrosos com luminária de piso escultórica e escultura circular",
+            "caption": "Decoração de sala em tons terrosos.",
+            "role": "cover",
+            "original_wix_title": "Projetos Residenciais - Sala",
+            "original_wix_description": "Decoração de Sala da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_5c892e439e796ded1f8ba847e112d260.png",
+            "id": "82eb23_5c892e439e796ded1f8ba847e112d260",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/16-sala-detalhe-da-decoracao-de-sala-d-5c892e43.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/16-sala-detalhe-da-decoracao-de-sala-d-5c892e43.png",
+            "width": 800,
+            "height": 800,
+            "orientation": "square",
+            "had_alpha_padding": false,
+            "alt": "Detalhe de poltrona em fibra natural trançada próxima ao rack de madeira e equipamentos de som",
+            "caption": "Detalhe da decoração — fibra natural e marcenaria.",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residenciais - Sala",
+            "original_wix_description": "Detalhe da Decoração de Sala da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_8ff1c12ac2035fac1298820ed4cdcf39.jpg",
+            "id": "82eb23_8ff1c12ac2035fac1298820ed4cdcf39",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/12-sala-decoracao-de-sala-da-arquitet-8ff1c12a.jpg",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/12-sala-decoracao-de-sala-da-arquitet-8ff1c12a.jpg",
+            "width": 567,
+            "height": 378,
+            "orientation": "landscape",
+            "had_alpha_padding": false,
+            "alt": "Plano aberto da sala de estar com sofá claro, mesa de centro em vidro e lustre de cristal",
+            "caption": "Plano geral da sala de estar.",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residenciais - Sala",
+            "original_wix_description": "Decoração de Sala da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          }
+        ]
+      },
+      {
+        "slug": "residencia-cozinha-adega",
+        "category": "residencias",
+        "category_label": "Residências",
+        "title": "Cozinha, Adega & Apoios Sociais",
+        "subtitle": "Residência · Gastronomia, Lavabo e Hall",
+        "featured": false,
+        "layout_hint": "standard",
+        "summary": "Soluções pontuais onde a marcenaria e os revestimentos transformam a rotina: cozinha planejada com mesa de apoio, adega climatizada, lavabo em mármore e hall iluminado.",
+        "description": "Um recorte dedicado aos ambientes de serviço e acolhimento residencial da galeria de Ilka Celeghin. Pedra escura, vidro, inox e madeira se alternam entre cozinha, adega sob medida com prateleiras em vidro, lavabo em tons minerais e hall de entrada com nicho retroiluminado.",
+        "specs": {
+          "tipologia": "Residencial — Cozinha, Adega, Lavabo e Hall",
+          "ambientes": [
+            "Cozinha",
+            "Adega",
+            "Lavabo",
+            "Hall de Entrada"
+          ],
+          "localizacao": null,
+          "area_m2": null,
+          "ano": null,
+          "cliente": null,
+          "notas_factuais": "Metragem, ano, endereço da obra e nome do projeto não foram informados no site Wix original."
+        },
+        "cover": {
+          "uri": "82eb23_e061903efc08a0f37183246fee65e576.png",
+          "id": "82eb23_e061903efc08a0f37183246fee65e576",
+          "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/02-cozinha-decoracao-de-cozinha-da-arquit-e061903e.png",
+          "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/02-cozinha-decoracao-de-cozinha-da-arquit-e061903e.png",
+          "width": 800,
+          "height": 800,
+          "orientation": "square",
+          "had_alpha_padding": false,
+          "alt": "Cozinha residencial planejada com bancada em pedra escura, mesa de vidro e cadeiras em fibra natural",
+          "caption": "Cozinha — bancada em pedra escura integrada à mesa de refeições.",
+          "role": "cover",
+          "original_wix_title": "Projetos Residenciais - Cozinha",
+          "original_wix_description": "Decoração de Cozinha da Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+        },
+        "photos": [
+          {
+            "uri": "82eb23_e061903efc08a0f37183246fee65e576.png",
+            "id": "82eb23_e061903efc08a0f37183246fee65e576",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/02-cozinha-decoracao-de-cozinha-da-arquit-e061903e.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/02-cozinha-decoracao-de-cozinha-da-arquit-e061903e.png",
+            "width": 800,
+            "height": 800,
+            "orientation": "square",
+            "had_alpha_padding": false,
+            "alt": "Cozinha residencial com bancada escura, armários cinza-claros e mesa de vidro",
+            "caption": "Cozinha planejada.",
+            "role": "cover",
+            "original_wix_title": "Projetos Residenciais - Cozinha",
+            "original_wix_description": "Decoração de Cozinha da Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_82935bada5af6c6ad41edc19f7fc3c4b.jpg",
+            "id": "82eb23_82935bada5af6c6ad41edc19f7fc3c4b",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/04-cozinha-detalher-do-projeto-de-decorac-82935bad.jpg",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/04-cozinha-detalher-do-projeto-de-decorac-82935bad.jpg",
+            "width": 800,
+            "height": 800,
+            "orientation": "square",
+            "had_alpha_padding": false,
+            "alt": "Detalhe da mesa posta na cozinha com suporte para vinho em inox e fogão ao fundo",
+            "caption": "Detalhe do projeto de decoração da cozinha.",
+            "role": "gallery",
+            "original_wix_title": "Projeto Residencial - Cozinha",
+            "original_wix_description": "Detalher do Projeto de decoração de Cozinha da Designer e Arquiteta Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_8c595a789a874f64784b102571a51aad.png",
+            "id": "82eb23_8c595a789a874f64784b102571a51aad",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/07-adega-adega-da-arquiteta-e-designer-8c595a78.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/07-adega-adega-da-arquiteta-e-designer-8c595a78.png",
+            "width": 800,
+            "height": 800,
+            "orientation": "square",
+            "had_alpha_padding": false,
+            "alt": "Adega residencial sob medida com nichos em madeira escura, prateleiras de vidro e porta em tela metálica",
+            "caption": "Adega residencial.",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residenciais - Adega",
+            "original_wix_description": "Adega da Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_4436e4e2290660fcf75193cb2e7c752e.jpg",
+            "id": "82eb23_4436e4e2290660fcf75193cb2e7c752e",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/residencias/10-lavabo-decoracao-de-lavabo-da-arquit-4436e4e2.jpg",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/10-lavabo-decoracao-de-lavabo-da-arquit-4436e4e2.jpg",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": false,
+            "alt": "Lavabo com bancada em pedra natural bege, cuba de apoio branca e persiana romana escura",
+            "caption": "Lavabo.",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residenciais - Lavabo",
+            "original_wix_description": "Decoração de Lavabo da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_7087e6d08e8ed8f806551a3f0837aff0.png",
+            "id": "82eb23_7087e6d08e8ed8f806551a3f0837aff0",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/08-hall-decoracao-de-ambientes-da-arq-7087e6d0.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/08-hall-decoracao-de-ambientes-da-arq-7087e6d0.png",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": true,
+            "alt": "Hall de passagem com piso em pedra escura, nicho iluminado com vasos e acesso à cozinha",
+            "caption": "Hall de entrada com nicho iluminado.",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residenciais - Hall",
+            "original_wix_description": "Decoração de Ambientes da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          }
+        ]
+      },
+      {
+        "slug": "residencia-suite-closet",
+        "category": "residencias",
+        "category_label": "Residências",
+        "title": "Suíte Master & Closet do Casal",
+        "subtitle": "Residência · Conforto Íntimo e Marcenaria",
+        "featured": false,
+        "layout_hint": "portrait-pair",
+        "summary": "Dormitórios desenhados para repouso e luz natural filtrada, acompanhados de closet com ilha central envidraçada e organização sob medida.",
+        "description": "Os espaços íntimos revelam duas atmosferas distintas da atuação residencial de Ilka Celeghin: a suíte clara com lustre de cristal, vista aberta e paleta rosada suave, o estar íntimo de tom mineral acolhedor e o closet de casal com ilha central de tampo de vidro e gaveteiros planejados.",
+        "specs": {
+          "tipologia": "Residencial — Área Íntima (Suíte e Closet)",
+          "ambientes": [
+            "Quarto de Casal",
+            "Closet de Casal"
+          ],
+          "localizacao": null,
+          "area_m2": null,
+          "ano": null,
+          "cliente": null,
+          "notas_factuais": "Metragem, ano, endereço da obra e nome do projeto não foram informados no site Wix original."
+        },
+        "cover": {
+          "uri": "82eb23_543d578c10406b286f48a0878996174e.png",
+          "id": "82eb23_543d578c10406b286f48a0878996174e",
+          "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/18-quarto-casal-decoracao-de-quarto-do-casal-d-543d578c.png",
+          "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/18-quarto-casal-decoracao-de-quarto-do-casal-d-543d578c.png",
+          "width": 600,
+          "height": 900,
+          "orientation": "portrait",
+          "had_alpha_padding": true,
+          "alt": "Quarto de casal iluminado com cortinas translúcidas, lustre de cristal e vista pela janela",
+          "caption": "Suíte de casal — cortinas fluidas, lustre de cristal e luz natural.",
+          "role": "cover",
+          "original_wix_title": "Projetos Residenciais - Quarto Casal",
+          "original_wix_description": "Decoração de Quarto do Casal da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+        },
+        "photos": [
+          {
+            "uri": "82eb23_543d578c10406b286f48a0878996174e.png",
+            "id": "82eb23_543d578c10406b286f48a0878996174e",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/18-quarto-casal-decoracao-de-quarto-do-casal-d-543d578c.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/18-quarto-casal-decoracao-de-quarto-do-casal-d-543d578c.png",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": true,
+            "alt": "Quarto de casal com cortina leve, janela ampla e lustre de cristal",
+            "caption": "Quarto do casal — enquadramento para a janela.",
+            "role": "cover",
+            "original_wix_title": "Projetos Residenciais - Quarto Casal",
+            "original_wix_description": "Decoração de Quarto do Casal da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_10f00874a1a3e2745720e4e5c9e5aeb7.png",
+            "id": "82eb23_10f00874a1a3e2745720e4e5c9e5aeb7",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/14-quarto-casal-decoracao-de-quarto-do-casal-d-10f00874.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/14-quarto-casal-decoracao-de-quarto-do-casal-d-10f00874.png",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": true,
+            "alt": "Quarto de casal com cabeceira clara, parede em tom rosé e lustre de cristal",
+            "caption": "Quarto do casal — cabeceira e paleta suave.",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residenciais - Quarto Casal",
+            "original_wix_description": "Decoração de Quarto do Casal da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_f2fa336a605986b9422a2dbf3482bd22.png",
+            "id": "82eb23_f2fa336a605986b9422a2dbf3482bd22",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/06-closet-casal-decoracao-de-closet-para-casal-f2fa336a.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/06-closet-casal-decoracao-de-closet-para-casal-f2fa336a.png",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": true,
+            "alt": "Closet de casal planejado com ilha central em laca clara, tampo de vidro e cabideiros organizados",
+            "caption": "Closet do casal — ilha central e marcenaria sob medida.",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residenciais - Closet Casal",
+            "original_wix_description": "Decoração de Closet para Casal da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          },
+          {
+            "uri": "82eb23_91a478b1d05d3286f994a8685f8b50ad.png",
+            "id": "82eb23_91a478b1d05d3286f994a8685f8b50ad",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/19-quarto-casal-decoracao-de-quarto-do-casal-d-91a478b1.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/19-quarto-casal-decoracao-de-quarto-do-casal-d-91a478b1.png",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": true,
+            "alt": "Recanto de quarto com cortinas escuras, sofá compacto e iluminação difusa de teto",
+            "caption": "Quarto do casal — recanto de apoio e leitura.",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residenciais - Quarto Casal",
+            "original_wix_description": "Decoração de Quarto do Casal da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          }
+        ]
+      },
+      {
+        "slug": "consultorio-odontologico",
+        "category": "consultorios",
+        "category_label": "Clínicas e Consultórios",
+        "title": "Consultório Odontológico",
+        "subtitle": "Clínicas & Consultórios · Ergonomia e Clareza",
+        "featured": false,
+        "layout_hint": "standard",
+        "summary": "Superfícies claras, marcenaria higienizável, luz natural abundante e setorização técnica para o atendimento odontológico e sala de apoio.",
+        "description": "Um ambiente clínico pensado para precisão ergonômica e leveza visual. O consultório tira partido das janelas de canto e dos planos brancos contínuos para ampliar a luminosidade, complementado por bancada técnica linear de apoio e esterilização.",
+        "specs": {
+          "tipologia": "Saúde — Consultório Odontológico e Apoio Técnico",
+          "ambientes": [
+            "Sala de Atendimento Odontológico",
+            "Bancada de Apoio / Laboratório"
+          ],
+          "localizacao": null,
+          "area_m2": null,
+          "ano": null,
+          "cliente": null,
+          "notas_factuais": "Metragem, ano, endereço da obra e nome da clínica não foram informados no site Wix original. Nota curatorial: a foto da bancada de apoio (82eb23_36233888) apareceu em dupla listagem no Wix (Residências \"Cozinha\" e Consultórios sem descrição), mas exibe recortador de gesso odontológico e mocho clínico."
+        },
+        "cover": {
+          "uri": "82eb23_60815ec479161a2c78f70a7f3f27debf.png",
+          "id": "82eb23_60815ec479161a2c78f70a7f3f27debf",
+          "path": "/home/antigravity/extraction/trimmed-assets/projetos/consultorios/02-detalhe-da-decoracao-da-sala-d-60815ec4.png",
+          "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/02-detalhe-da-decoracao-da-sala-d-60815ec4.png",
+          "width": 900,
+          "height": 760,
+          "orientation": "landscape",
+          "had_alpha_padding": true,
+          "alt": "Sala de atendimento odontológico ampla com cadeira turquesa, marcenaria branca sob medida e janelas de canto",
+          "caption": "Sala de atendimento odontológico com abundante luz natural.",
+          "role": "cover",
+          "original_wix_title": "Projetos de Consultório",
+          "original_wix_description": "Detalhe da decoração da sala de atendimento ao paciente"
+        },
+        "photos": [
+          {
+            "uri": "82eb23_60815ec479161a2c78f70a7f3f27debf.png",
+            "id": "82eb23_60815ec479161a2c78f70a7f3f27debf",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/consultorios/02-detalhe-da-decoracao-da-sala-d-60815ec4.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/02-detalhe-da-decoracao-da-sala-d-60815ec4.png",
+            "width": 900,
+            "height": 760,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Sala de atendimento odontológico com marcenaria branca e janelas de canto",
+            "caption": "Detalhe da decoração da sala de atendimento ao paciente.",
+            "role": "cover",
+            "original_wix_title": "Projetos de Consultório",
+            "original_wix_description": "Detalhe da decoração da sala de atendimento ao paciente"
+          },
+          {
+            "uri": "82eb23_43f8aff9d22c0e9da885adf426569aed.png",
+            "id": "82eb23_43f8aff9d22c0e9da885adf426569aed",
+            "path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/01-decoracao-da-sala-de-atendimen-43f8aff9.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/consultorios/01-decoracao-da-sala-de-atendimen-43f8aff9.png",
+            "width": 500,
+            "height": 800,
+            "orientation": "portrait",
+            "had_alpha_padding": false,
+            "alt": "Enquadramento vertical da cadeira odontológica turquesa com iluminação técnica e bancada branca",
+            "caption": "Decoração da sala de atendimento ao paciente.",
+            "role": "gallery",
+            "original_wix_title": "Projetos de Consultório",
+            "original_wix_description": "Decoração da sala de atendimento ao paciente"
+          },
+          {
+            "uri": "82eb23_3623388837c53a6cdb9e31ef7ea9ceb4.png",
+            "id": "82eb23_3623388837c53a6cdb9e31ef7ea9ceb4",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/13-cozinha-decoracao-de-cozinha-da-arqui-36233888.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/13-cozinha-decoracao-de-cozinha-da-arqui-36233888.png",
+            "width": 600,
+            "height": 900,
+            "orientation": "portrait",
+            "had_alpha_padding": true,
+            "alt": "Corredor técnico claro com bancada em pedra clara, armários planejados brancos, recortador de gesso e mocho clínico",
+            "caption": "Área de apoio técnico e esterilização odontológica (dupla listagem no Wix original).",
+            "role": "gallery",
+            "original_wix_title": "Projetos Residenciais - Cozinha",
+            "original_wix_description": "Decoração de Cozinha da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          }
+        ]
+      },
+      {
+        "slug": "residencia-area-externa",
+        "category": "residencias",
+        "category_label": "Residências",
+        "title": "Área Externa & Paisagismo",
+        "subtitle": "Residência · Deck de Madeira e Jardim",
+        "featured": false,
+        "layout_hint": "landscape-compact",
+        "summary": "Deck de madeira em diálogo com vegetação tropical, toldo branco retrátil e banco em madeira maciça — uma pausa ao ar livre.",
+        "description": "A intervenção externa articula deck de madeira ripada, toldo leve de proteção solar, vasos claros e maciços verdes junto à fachada, convertendo a circulação externa em recanto de contemplação.",
+        "specs": {
+          "tipologia": "Residencial — Área Externa e Paisagismo",
+          "ambientes": [
+            "Deck Externo",
+            "Jardim / Paisagismo"
+          ],
+          "localizacao": null,
+          "area_m2": null,
+          "ano": null,
+          "cliente": null,
+          "notas_factuais": "Metragem, ano, endereço da obra e nome do projeto não foram informados no site Wix original."
+        },
+        "cover": {
+          "uri": "82eb23_2f1397f38c29c3b55bd50a36ed7d3139.png",
+          "id": "82eb23_2f1397f38c29c3b55bd50a36ed7d3139",
+          "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/20-exterior-decoracao-externa-e-paisagismo-2f1397f3.png",
+          "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/20-exterior-decoracao-externa-e-paisagismo-2f1397f3.png",
+          "width": 900,
+          "height": 675,
+          "orientation": "landscape",
+          "had_alpha_padding": true,
+          "alt": "Área externa residencial com deck de madeira ripada, banco sob toldo branco e paisagismo verde",
+          "caption": "Decoração externa e paisagismo — deck de madeira e área de estar ao ar livre.",
+          "role": "cover",
+          "original_wix_title": "Projetos Residenciais - Exterior",
+          "original_wix_description": "Decoração Externa e paisagismo da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+        },
+        "photos": [
+          {
+            "uri": "82eb23_2f1397f38c29c3b55bd50a36ed7d3139.png",
+            "id": "82eb23_2f1397f38c29c3b55bd50a36ed7d3139",
+            "path": "/home/antigravity/extraction/trimmed-assets/projetos/residencias/20-exterior-decoracao-externa-e-paisagismo-2f1397f3.png",
+            "raw_path": "/home/antigravity/extraction/raw-assets/projetos/residencias/20-exterior-decoracao-externa-e-paisagismo-2f1397f3.png",
+            "width": 900,
+            "height": 675,
+            "orientation": "landscape",
+            "had_alpha_padding": true,
+            "alt": "Área externa residencial com deck de madeira ripada, banco sob toldo branco e paisagismo verde",
+            "caption": "Decoração externa e paisagismo.",
+            "role": "cover",
+            "original_wix_title": "Projetos Residenciais - Exterior",
+            "original_wix_description": "Decoração Externa e paisagismo da  Arquiteta e Designer de Interiores Ilka Celeghin de santos"
+          }
+        ]
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Processo & Atuação",
+    "title": "Do primeiro desenho à viabilidade concreta",
+    "intro": "Mais do que compor formas, projetar é equilibrar escuta, conforto, responsabilidade ambiental e clareza técnica em cada decisão.",
+    "disciplines": [
+      {
+        "code": "A",
+        "title": "Residências",
+        "description": "Salas de estar e jantar, cozinhas, adegas, suítes, closets, lavabos e áreas externas com paisagismo — pensados para refletir o ritmo de quem habita a casa."
+      },
+      {
+        "code": "B",
+        "title": "Escritórios",
+        "description": "Recepções, salas executivas, espaços de espera, ambientes de trabalho, reunião, copas e áreas de pausa desenhados com ergonomia e identidade."
+      },
+      {
+        "code": "C",
+        "title": "Clínicas & Consultórios",
+        "description": "Consultórios médicos e odontológicos, recepções, salas de espera e bancadas de apoio técnico que conciliam serenidade ao paciente e rigor funcional."
+      }
+    ],
+    "steps": [
+      {
+        "number": "01",
+        "title": "Imersão no Projeto",
+        "description": "Cada trabalho nasce da escuta atenta das rotinas, expectativas e sonhos de quem vai ocupar o espaço — transformando referências e necessidades reais em partido arquitetônico."
+      },
+      {
+        "number": "02",
+        "title": "Arquitetura, Interiores & Design",
+        "description": "As três frentes caminham juntas: layout, marcenaria sob medida, revestimentos, iluminação, mobiliário e detalhes decorativos pensados como uma única linguagem."
+      },
+      {
+        "number": "03",
+        "title": "Estética, Conforto & Sustentabilidade",
+        "description": "Cada escolha pondera bem-estar, luz, ventilação, funcionalidade de uso e qualidade de vida — buscando soluções que respeitem as pessoas e o planeta."
+      },
+      {
+        "number": "04",
+        "title": "Viabilidade Técnico-Econômica",
+        "description": "O ideal encontra a prática: decisões equilibradas entre ambição estética, execução possível e investimento coerente com os objetivos do cliente."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "A Arquiteta",
+    "title": "Ilka Celeghin",
+    "lead": "Arquiteta por formação e vocação, graduada pela FAU Santos em 1985.",
+    "paragraphs": [
+      "Ao longo de décadas de atuação em arquitetura, design de interiores e design, o contato com programas e pessoas diversas moldou uma prática que cruza técnica, sensibilidade espacial e aprimoramento constante.",
+      "O propósito é criar espaços que inspirem uma vida melhor e mais plena — sem perder de vista a sustentabilidade e a manutenção da qualidade de vida no planeta.",
+      "Cada projeto é conduzido como uma imersão em um novo sonho, sempre ponderando estética, conforto, função de uso e viabilidade técnico-econômica."
+    ],
+    "credentials": [
+      {
+        "label": "Formação",
+        "value": "FAU Santos — Turma de 1985"
+      },
+      {
+        "label": "Atuação",
+        "value": "Arquitetura, Interiores & Design"
+      },
+      {
+        "label": "Base",
+        "value": "Santos, São Paulo"
+      },
+      {
+        "label": "Registro CAU",
+        "value": null,
+        "note": "Não informado no site Wix original"
+      }
+    ],
+    "portrait": {
+      "path": "/home/antigravity/extraction/raw-assets/sobre/ilka-celeghin-retrato.jpg",
+      "width": 280,
+      "height": 280,
+      "alt": "Retrato da arquiteta e designer de interiores Ilka Celeghin, de Santos, SP",
+      "sizing_warning": "Resolução nativa 280×280 px — exibir em moldura contida (máx. ~280–340px) até que o cliente forneça foto em alta resolução."
+    }
+  },
+  "faq": {
+    "eyebrow": "Perguntas Frequentes",
+    "title": "Clareza antes do primeiro traço",
+    "items": [
+      {
+        "question": "Quais tipos de projeto Ilka Celeghin desenvolve?",
+        "answer": "Atuamos em arquitetura, design de interiores e design para três frentes principais: residências (áreas sociais, íntimas, cozinhas, adegas, lavabos e áreas externas com paisagismo), escritórios corporativos e clínicas ou consultórios."
+      },
+      {
+        "question": "Onde o escritório está localizado?",
+        "answer": "O escritório fica na Av. dos Bancários, 44, em Santos — SP. Para confirmar a possibilidade de atendimento em outras cidades da região ou do estado, entre em contato diretamente pelo formulário ou telefone."
+      },
+      {
+        "question": "É possível contratar arquitetura e design de interiores de forma integrada?",
+        "answer": "Sim. A integração entre arquitetura, interiores e design é a base do trabalho: o espaço é pensado como unidade — do estudo de layout e iluminação até marcenaria, revestimentos e detalhes finais."
+      },
+      {
+        "question": "Como o escritório equilibra estética, orçamento e sustentabilidade?",
+        "answer": "Cada demanda é analisada sob quatro critérios simultâneos: estética, funções de uso e conforto, sustentabilidade e viabilidade técnico-econômica. Assim, as escolhas de projeto fazem sentido tanto visualmente quanto na execução."
+      },
+      {
+        "question": "Qual é a formação da arquiteta?",
+        "answer": "Ilka Celeghin é arquiteta formada pela FAU Santos em 1985, com trajetória dedicada ao aprimoramento contínuo nas áreas de arquitetura, interiores e design."
+      },
+      {
+        "question": "Como posso solicitar uma conversa inicial ou orçamento?",
+        "answer": "Você pode enviar os detalhes do seu espaço pelo formulário desta página (nome, e-mail, assunto e mensagem) ou ligar para (13) 3271-8264. Também é possível acompanhar referências visuais pelo perfil do escritório no Pinterest."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contato",
+    "title": "Vamos desenhar o seu próximo espaço",
+    "subtitle": "Conte sobre o ambiente que você deseja transformar — seja uma residência, um escritório ou uma clínica em Santos.",
+    "phone_display": "(13) 3271-8264",
+    "phone_href": "tel:+551332718264",
+    "whatsapp_number": null,
+    "whatsapp_note": "Não cadastrado no Wix original — configurar número real antes de ativar link/botão WhatsApp concierge.",
+    "email": null,
+    "email_note": "Não publicado no Wix original — configurar endpoint Web3Forms/Formspree ou e-mail oficial antes do deploy.",
+    "address": "Av. dos Bancários, 44 — Santos, SP",
+    "pinterest_url": "https://br.pinterest.com/ilkabrigitterau/",
+    "form": {
+      "fields": [
+        {
+          "id": "nome",
+          "label": "Nome",
+          "placeholder": "Seu nome completo",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "email",
+          "label": "E-mail",
+          "placeholder": "seu@email.com",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "assunto",
+          "label": "Assunto",
+          "placeholder": "Ex.: Projeto residencial, escritório ou clínica",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "mensagem",
+          "label": "Mensagem",
+          "placeholder": "Compartilhe o tipo de espaço e o que você imagina para ele.",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "submit_label": "Enviar mensagem",
+      "success_message": "Obrigado por entrar em contato. Retornaremos em breve — enquanto isso, fique à vontade para rever a galeria de projetos."
+    },
+    "footer_note": "Arquitetura & Design — Ilka Celeghin · Santos, SP",
+    "footer_credit": "Referência histórica do acervo: © 2017 por Allan Benedecti"
+  }
+}

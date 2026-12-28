@@ -1,0 +1,208 @@
+---
+import { SITE_DATA, CLIENT_CONFIG } from '../data/site';
+
+const { contact, brand, navigation } = SITE_DATA;
+const hasWhatsapp = Boolean(contact.whatsappUrl);
+const hasEmail = Boolean(contact.publicEmail);
+---
+
+<footer
+  id="contato"
+  data-surface="dark"
+  class="below-fold-section pt-[var(--section-py)] pb-10 sm:pb-12"
+>
+  <div class="editorial-container flex flex-col gap-16 lg:gap-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-[var(--grid-gap)] items-start">
+      <div class="lg:col-span-5 flex flex-col gap-8" data-reveal>
+        <div class="flex flex-col gap-4">
+          <p class="micro-label text-[var(--palette-bronze-dark)] m-0">
+            05 / {contact.eyebrow}
+          </p>
+          <h2 class="heading-section text-[var(--palette-alabaster)]">
+            {contact.title}
+          </h2>
+          <p class="body-lead text-[var(--palette-warm-mist)] m-0">
+            {contact.subtitle}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-4">
+          {hasWhatsapp ? (
+            <a
+              href={contact.whatsappUrl!}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-solid-bronze-dark"
+            >
+              <span>Conversar no WhatsApp</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <a href={contact.phone_href} class="btn-solid-bronze-dark">
+              <span>Ligar {contact.phone_display}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
+
+        <dl class="m-0 pt-6 border-t border-[var(--hairline-dark)] flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <dt class="micro-label text-[var(--palette-muted-ash)]">Telefone</dt>
+            <dd class="m-0">
+              <a
+                href={contact.phone_href}
+                class="touch-target inline-flex items-center text-[1.125rem] text-[var(--palette-alabaster)] no-underline hover:text-[var(--palette-bronze-dark)] transition-colors"
+              >
+                {contact.phone_display}
+              </a>
+            </dd>
+          </div>
+
+          {hasEmail && (
+            <div class="flex flex-col gap-1">
+              <dt class="micro-label text-[var(--palette-muted-ash)]">E-mail</dt>
+              <dd class="m-0">
+                <a
+                  href={`mailto:${contact.publicEmail}`}
+                  class="touch-target inline-flex items-center text-[1rem] text-[var(--palette-alabaster)] no-underline hover:text-[var(--palette-bronze-dark)] transition-colors"
+                >
+                  {contact.publicEmail}
+                </a>
+              </dd>
+            </div>
+          )}
+
+          <div class="flex flex-col gap-1">
+            <dt class="micro-label text-[var(--palette-muted-ash)]">Endereço</dt>
+            <dd class="m-0 text-[1rem] text-[var(--palette-warm-mist)]">
+              {contact.address}
+            </dd>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <dt class="micro-label text-[var(--palette-muted-ash)]">Referências</dt>
+            <dd class="m-0">
+              <a
+                href={contact.pinterest_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="touch-target inline-flex items-center gap-2 text-[0.9375rem] text-[var(--palette-bronze-dark)] no-underline hover:text-[var(--palette-bronze-dark-hover)] transition-colors"
+              >
+                <span>Pinterest (@ilkabrigitterau)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-6 lg:col-start-7" data-reveal>
+        <form
+          id="contact-form"
+          class="flex flex-col gap-7 bg-[var(--palette-charcoal-elev)]/55 border border-[var(--hairline-dark)] p-6 sm:p-10"
+          data-web3forms-key={CLIENT_CONFIG.web3formsAccessKey ?? ''}
+          data-phone-display={contact.phone_display}
+          data-phone-href={contact.phone_href}
+          data-whatsapp-number={CLIENT_CONFIG.whatsappNumber ?? ''}
+          data-public-email={CLIENT_CONFIG.publicEmail ?? ''}
+          novalidate
+        >
+          {/* Honeypot anti-spam para Web3Forms */}
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          {contact.form.fields.map((field) => (
+            <div class="flex flex-col">
+              <label for={`contact-${field.id}`} class="editorial-field-label">
+                {field.label}
+                {field.required && <span class="text-[var(--palette-bronze-dark)] ml-1" aria-hidden="true">*</span>}
+              </label>
+              {field.type === 'textarea' ? (
+                <textarea
+                  id={`contact-${field.id}`}
+                  name={field.id}
+                  rows="4"
+                  placeholder={field.placeholder}
+                  required={field.required}
+                  class="editorial-input resize-y"
+                ></textarea>
+              ) : (
+                <input
+                  id={`contact-${field.id}`}
+                  name={field.id}
+                  type={field.type}
+                  placeholder={field.placeholder}
+                  required={field.required}
+                  autocomplete={field.id === 'nome' ? 'name' : field.id === 'email' ? 'email' : 'off'}
+                  class="editorial-input"
+                />
+              )}
+              <p
+                id={`contact-${field.id}-error`}
+                class="hidden text-[0.8125rem] text-[var(--palette-bronze-dark)] mt-2 mb-0"
+                role="alert"
+              ></p>
+            </div>
+          ))}
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <button type="submit" id="contact-submit" class="btn-solid-bronze-dark">
+              <span>{contact.form.submit_label}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <span class="text-[0.75rem] text-[var(--palette-muted-ash)]">
+              Campos marcados com * são obrigatórios.
+            </span>
+          </div>
+
+          <div
+            id="contact-feedback"
+            class="hidden border-t border-[var(--hairline-dark)] pt-5 flex flex-col gap-3"
+            role="status"
+            aria-live="polite"
+          >
+            <p id="contact-feedback-title" class="font-display text-[1.5rem] text-[var(--palette-alabaster)] m-0"></p>
+            <p id="contact-feedback-body" class="text-[0.9375rem] leading-[1.6] text-[var(--palette-warm-mist)] m-0"></p>
+            <div id="contact-feedback-actions" class="flex flex-wrap gap-3 pt-1"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="pt-8 border-t border-[var(--hairline-dark)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex flex-col gap-1.5">
+        <div class="inline-flex items-center gap-2.5 text-[var(--palette-alabaster)]">
+          <span class="font-display text-[1.375rem] leading-none" aria-hidden="true">
+            A<span class="italic font-light text-[var(--palette-bronze-dark)]">&amp;</span>D
+          </span>
+          <span class="micro-label tracking-[0.18em]">{brand.studio_name}</span>
+        </div>
+        <p class="text-[0.8125rem] text-[var(--palette-warm-mist)] m-0">
+          {contact.footer_note}
+        </p>
+        <p class="text-[0.75rem] text-[var(--palette-muted-ash)] m-0">
+          {contact.footer_credit}
+        </p>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Links do rodapé">
+        {navigation.items.map((item) => (
+          <a
+            href={item.href}
+            class="touch-target inline-flex items-center micro-label text-[var(--palette-warm-mist)] no-underline hover:text-[var(--palette-bronze-dark)] transition-colors"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <a
+        href="#inicio"
+        class="touch-target inline-flex items-center gap-2 micro-label text-[var(--palette-bronze-dark)] no-underline hover:text-[var(--palette-bronze-dark-hover)] transition-colors self-start md:self-center"
+      >
+        <span>Voltar ao topo</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </div>
+</footer>

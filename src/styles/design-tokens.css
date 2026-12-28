@@ -1,0 +1,534 @@
+/* ==========================================================================
+   DESIGN TOKENS — Arquitetura & Design (arquiteturadesign.arq.br)
+   Direção de Arte: One Page Editorial de Luxo (Warm Mineral & Deep Charcoal)
+   Compatível com Astro 5 + Tailwind CSS v4 (@import) + @fontsource local
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Metric-Matched Fallbacks (CLS ≈ 0)
+      Calculados via @capsizecss/metrics@3.4.0:
+      - Cormorant Garamond (uPM 1000, asc 924, desc -287, xW 394, xH 386)
+      - Plus Jakarta Sans  (uPM 1000, asc 1038, desc -222, xW 468, xH 536)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Cormorant Garamond Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  size-adjust: 96.98%;
+  ascent-override: 95.27%;
+  descent-override: 29.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond Fallback Georgia';
+  src: local('Georgia');
+  size-adjust: 88.38%;
+  ascent-override: 104.55%;
+  descent-override: 32.47%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 104.98%;
+  ascent-override: 98.88%;
+  descent-override: 21.15%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback Helvetica';
+  src: local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 104.00%;
+  ascent-override: 99.81%;
+  descent-override: 21.35%;
+  line-gap-override: 0%;
+}
+
+/* --------------------------------------------------------------------------
+   2. Root Tokens (Paleta, Tipografia, Espaço, Ritmo, Z-Index, Motion)
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* --- Paleta Mineral Primitiva --- */
+  --palette-ivory: #FCFBF9;           /* Papel elevado / formulários no claro */
+  --palette-alabaster: #F6F4F0;       /* Warm Stone / Alabaster (fundo principal) */
+  --palette-limestone: #EAE6DF;       /* Mineral Limestone (superfície alternada) */
+  --palette-warm-mist: #C4BEB4;       /* Texto secundário suave no escuro */
+  --palette-muted-ash: #A69E92;       /* Micro-labels / metadados no escuro */
+  --palette-slate: #5E5A54;           /* Architectural Slate / Graphite */
+  --palette-ink: #1F1E1B;             /* Pure Ink (texto principal no claro) */
+  --palette-charcoal-elev: #211F1C;   /* Superfície elevada no escuro / modal */
+  --palette-charcoal: #171614;        /* Deep Charcoal (#servicos, rodapé) */
+
+  /* --- Único Acento: Bronze Mineral Fosco --- */
+  --palette-bronze-decor: #8A6A4F;    /* Apenas UI/gráficos/barras >= 3:1 (4.49:1 vs #F6F4F0) */
+  --palette-bronze-light: #76583E;    /* Texto, links, CTA no claro (5.91:1 vs #F6F4F0, 5.22:1 vs #EAE6DF) */
+  --palette-bronze-light-hover: #5F4630; /* Hover no claro (7.95:1 vs #F6F4F0) */
+  --palette-bronze-dark: #C4A484;     /* Texto, links, ícones no escuro (7.74:1 vs #171614) */
+  --palette-bronze-dark-hover: #D4B89B;  /* Hover no escuro (9.58:1 vs #171614) */
+
+  /* --- Tokens Semânticos — Superfícies Claras (padrão) --- */
+  --bg-page: var(--palette-alabaster);
+  --bg-surface: var(--palette-alabaster);
+  --bg-surface-alt: var(--palette-limestone);
+  --bg-surface-elevated: var(--palette-ivory);
+  --bg-surface-dark: var(--palette-charcoal);
+  --bg-surface-dark-elevated: var(--palette-charcoal-elev);
+
+  --text-primary: var(--palette-ink);
+  --text-secondary: var(--palette-slate);
+  --text-accent: var(--palette-bronze-light);
+  --text-accent-hover: var(--palette-bronze-light-hover);
+
+  /* --- Tokens Semânticos — Superfícies Escuras (#servicos, #contato/footer, modal) --- */
+  --text-on-dark-primary: var(--palette-alabaster);
+  --text-on-dark-secondary: var(--palette-warm-mist);
+  --text-on-dark-muted: var(--palette-muted-ash);
+  --text-on-dark-accent: var(--palette-bronze-dark);
+  --text-on-dark-accent-hover: var(--palette-bronze-dark-hover);
+
+  /* --- Bordas Hairline & Controles (WCAG 1.4.11) --- */
+  --hairline-light: rgba(31, 30, 27, 0.14);
+  --hairline-light-strong: rgba(31, 30, 27, 0.28);
+  --hairline-dark: rgba(246, 244, 240, 0.14);
+  --hairline-dark-strong: rgba(246, 244, 240, 0.28);
+  --border-control-light: #7E7870;    /* 3.98:1 vs #F6F4F0, 3.51:1 vs #EAE6DF */
+  --border-control-dark: #736C62;     /* 3.49:1 vs #171614, 3.17:1 vs #211F1C */
+
+  /* --- Glass / Header Sticky --- */
+  --header-bg-transparent: rgba(23, 22, 20, 0);
+  --header-bg-scrolled: rgba(246, 244, 240, 0.88);
+  --header-border-scrolled: rgba(31, 30, 27, 0.10);
+  --header-backdrop-blur: 14px;
+
+  /* --- Scrim do Hero (garante WCAG AA >= 5.08:1 mesmo sobre branco puro) --- */
+  --hero-scrim: linear-gradient(
+    180deg,
+    rgba(23, 22, 20, 0.65) 0%,
+    rgba(23, 22, 20, 0.22) 32%,
+    rgba(23, 22, 20, 0.34) 55%,
+    rgba(23, 22, 20, 0.80) 100%
+  );
+  --modal-backdrop: rgba(18, 17, 15, 0.94);
+
+  /* --- Focus Visible --- */
+  --focus-ring-light: var(--palette-bronze-light);
+  --focus-ring-dark: var(--palette-bronze-dark);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+
+  /* --- Tipografia --- */
+  --font-display: 'Cormorant Garamond', 'Cormorant Garamond Fallback', 'Cormorant Garamond Fallback Georgia', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', 'Plus Jakarta Sans Fallback Helvetica', Arial, sans-serif;
+
+  /* --- Escala Fluida Responsiva (clamp: 375px -> 1440px) --- */
+  /* Nota: Cormorant Garamond tem x-height baixo (386/1000); evite < 1.25rem em serif */
+  --text-hero: clamp(2.75rem, 1.45rem + 5.2vw, 5.75rem);      /* 44px -> 92px */
+  --text-manifesto: clamp(1.875rem, 1.15rem + 2.9vw, 3.625rem); /* 30px -> 58px */
+  --text-h2: clamp(2.125rem, 1.45rem + 2.4vw, 3.75rem);       /* 34px -> 60px */
+  --text-h3: clamp(1.5rem, 1.22rem + 1.0vw, 2.125rem);        /* 24px -> 34px */
+  --text-h4: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);         /* 20px -> 24px */
+  --text-chapter: clamp(2.5rem, 1.75rem + 2.8vw, 4.5rem);     /* 40px -> 72px (índices 01, 02, 03) */
+  --text-body-lg: clamp(1.0625rem, 1.0rem + 0.25vw, 1.1875rem); /* 17px -> 19px */
+  --text-body: clamp(0.9375rem, 0.90rem + 0.16vw, 1rem);      /* 15px -> 16px */
+  --text-caption: 0.8125rem;                                  /* 13px */
+  --text-micro: 0.75rem;                                      /* 12px (piso AA legível em caixa alta) */
+
+  /* --- Entrelinhas e Tracking --- */
+  --leading-hero: 1.04;
+  --leading-display: 1.12;
+  --leading-manifesto: 1.24;
+  --leading-body: 1.68;
+  --leading-caption: 1.5;
+
+  --tracking-display: -0.02em;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-micro: 0.16em;
+  --tracking-nav: 0.14em;
+
+  /* --- Espaçamento & Ritmo Vertical Editorial --- */
+  --space-3xs: 0.25rem;   /* 4px */
+  --space-2xs: 0.5rem;    /* 8px */
+  --space-xs: 0.75rem;    /* 12px */
+  --space-sm: 1rem;       /* 16px */
+  --space-md: 1.5rem;     /* 24px */
+  --space-lg: 2.25rem;    /* 36px */
+  --space-xl: 3.5rem;     /* 56px */
+  --space-2xl: 5rem;      /* 80px */
+  --space-3xl: 7.5rem;    /* 120px */
+
+  --section-py: clamp(4.5rem, 3rem + 6vw, 9.5rem);
+  --section-py-tight: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  --container-max: 86rem; /* 1376px */
+  --container-narrow: 62rem; /* 992px */
+  --measure-prose: 62ch;
+  --gutter: clamp(1.25rem, 0.75rem + 2.2vw, 3.5rem);
+  --grid-gap: clamp(1.25rem, 0.85rem + 1.6vw, 2.75rem);
+
+  /* --- Alvos de Toque, Altura de Header & Raios Arquitetônicos --- */
+  --touch-target-min: 2.75rem; /* 44px — obrigatório no mobile */
+  --header-height: 4.5rem;     /* 72px desktop / 64px mobile via media query */
+  --progress-bar-height: 1.5px;
+
+  --radius-none: 0px;          /* Padrão editorial arquitetônico (fotos, seções, linhas) */
+  --radius-hair: 2px;          /* Botões, inputs e badges discretos */
+  --radius-pill: 9999px;       /* Apenas botão flutuante discreto de WhatsApp */
+
+  /* --- Sem sombras pesadas (Anti-padrão explícito) --- */
+  --shadow-none: none;
+  --shadow-floating-subtle: 0 6px 24px rgba(23, 22, 20, 0.14); /* Apenas botão flutuante WhatsApp */
+
+  /* --- Motion (60fps exclusivo em transform / opacity) --- */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1); /* Desaceleração calma de revista */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
+
+  --dur-fast: 220ms;
+  --dur-normal: 420ms;
+  --dur-reveal: 750ms;
+  --dur-media: 900ms;
+  --scale-photo-hover: 1.03;
+
+  /* --- Camadas (Z-Index) --- */
+  --z-base: 0;
+  --z-content: 10;
+  --z-sticky-header: 40;
+  --z-floating-cta: 50;
+  --z-progress-bar: 60;
+  --z-mobile-menu: 70;
+  --z-modal: 80;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 4rem; /* 64px */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Escopo Escuro Automático (use data-surface="dark" em #servicos / footer)
+   -------------------------------------------------------------------------- */
+[data-surface='dark'] {
+  color-scheme: dark;
+  background-color: var(--bg-surface-dark);
+  color: var(--text-on-dark-primary);
+  --text-primary: var(--text-on-dark-primary);
+  --text-secondary: var(--text-on-dark-secondary);
+  --text-accent: var(--text-on-dark-accent);
+  --text-accent-hover: var(--text-on-dark-accent-hover);
+  --hairline: var(--hairline-dark);
+  --hairline-strong: var(--hairline-dark-strong);
+  --border-control: var(--border-control-dark);
+  --focus-ring: var(--focus-ring-dark);
+}
+
+[data-surface='light'],
+[data-surface='limestone'] {
+  color-scheme: light;
+  color: var(--text-primary);
+  --hairline: var(--hairline-light);
+  --hairline-strong: var(--hairline-light-strong);
+  --border-control: var(--border-control-light);
+  --focus-ring: var(--focus-ring-light);
+}
+
+[data-surface='light'] {
+  background-color: var(--bg-surface);
+}
+
+[data-surface='limestone'] {
+  background-color: var(--bg-surface-alt);
+}
+
+/* --------------------------------------------------------------------------
+   4. Mapeamento Opcional para Tailwind CSS v4 (@theme inline)
+      Copie ou importe este bloco no entry CSS do projeto Astro.
+   -------------------------------------------------------------------------- */
+/*
+@theme inline {
+  --color-alabaster: #F6F4F0;
+  --color-limestone: #EAE6DF;
+  --color-ivory: #FCFBF9;
+  --color-slate: #5E5A54;
+  --color-ink: #1F1E1B;
+  --color-charcoal: #171614;
+  --color-charcoal-elev: #211F1C;
+  --color-warm-mist: #C4BEB4;
+  --color-muted-ash: #A69E92;
+  --color-bronze: #76583E;
+  --color-bronze-hover: #5F4630;
+  --color-bronze-decor: #8A6A4F;
+  --color-bronze-dark: #C4A484;
+  --color-bronze-dark-hover: #D4B89B;
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+*/
+
+/* --------------------------------------------------------------------------
+   5. Regras Base, Container, Micro-Labels & Acessibilidade
+   -------------------------------------------------------------------------- */
+html {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  overflow-x: clip; /* Preserva position: sticky sem criar scroll horizontal */
+}
+
+/* Nunca anime opacity do Hero H1 para garantir LCP < 1.5s */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 300;
+  line-height: var(--leading-hero);
+  letter-spacing: var(--tracking-display);
+  opacity: 1;
+}
+
+.editorial-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.micro-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Focus-visible consistente (WCAG 2.4.7 / 2.4.11) */
+:where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring, var(--focus-ring-light));
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Alvo de toque mínimo mobile para controles interativos */
+.touch-target {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+}
+
+/* --------------------------------------------------------------------------
+   6. Barra de Progresso de Leitura (topo, 1.5px, GPU scaleX)
+   -------------------------------------------------------------------------- */
+.reading-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: var(--progress-bar-height);
+  background-color: var(--palette-bronze-decor);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+  z-index: var(--z-progress-bar);
+  will-change: transform;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-progress {
+      animation: reading-progress-fill linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes reading-progress-fill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* --------------------------------------------------------------------------
+   7. Navegação Sticky Editorial (Transparente -> Pedra Fosca)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  z-index: var(--z-sticky-header);
+  background-color: var(--header-bg-transparent);
+  border-bottom: 1px solid transparent;
+  color: var(--palette-alabaster);
+  transition:
+    background-color var(--dur-normal) var(--ease-editorial),
+    color var(--dur-normal) var(--ease-editorial),
+    border-color var(--dur-normal) var(--ease-editorial);
+}
+
+.site-header[data-scrolled='true'] {
+  background-color: var(--header-bg-scrolled);
+  border-bottom-color: var(--header-border-scrolled);
+  color: var(--palette-ink);
+  backdrop-filter: blur(var(--header-backdrop-blur)) saturate(120%);
+  -webkit-backdrop-filter: blur(var(--header-backdrop-blur)) saturate(120%);
+}
+
+/* --------------------------------------------------------------------------
+   8. Hover de Fotografia Editorial (micro-zoom 1.03, sem sombra)
+   -------------------------------------------------------------------------- */
+.editorial-media-frame {
+  overflow: hidden;
+  border-radius: var(--radius-none);
+  background-color: var(--palette-limestone);
+}
+
+.editorial-media-frame > img,
+.editorial-media-frame > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-media) var(--ease-editorial);
+}
+
+.editorial-project-trigger:hover .editorial-media-frame > img,
+.editorial-project-trigger:focus-visible .editorial-media-frame > img {
+  transform: scale(var(--scale-photo-hover));
+}
+
+/* --------------------------------------------------------------------------
+   9. FAQ Accordion (<details>/<summary>) — Hairlines Limpas
+   -------------------------------------------------------------------------- */
+.faq-item {
+  border-bottom: 1px solid var(--hairline-light);
+}
+
+.faq-item:first-child {
+  border-top: 1px solid var(--hairline-light);
+}
+
+.faq-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: var(--touch-target-min);
+  padding-block: clamp(1.125rem, 0.9rem + 0.8vw, 1.625rem);
+  cursor: pointer;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   10. Modal/Drawer Editorial Fullscreen (<dialog>)
+   -------------------------------------------------------------------------- */
+.project-dialog {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--palette-charcoal);
+  color: var(--palette-alabaster);
+  overflow-y: auto;
+}
+
+.project-dialog::backdrop {
+  background-color: var(--modal-backdrop);
+  backdrop-filter: blur(8px);
+}
+
+.project-dialog[open] {
+  animation: dialog-enter var(--dur-normal) var(--ease-editorial) both;
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Performance de Renderização (content-visibility: auto)
+       PROIBIDO aplicar em #inicio (Hero), header fixed, progress bar ou <dialog>
+   -------------------------------------------------------------------------- */
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+.below-fold-section--compact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
+}
+
+/* --------------------------------------------------------------------------
+   12. Motion Seguro & Reveals Abaixo da Dobra (nunca oculte Hero!)
+   -------------------------------------------------------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-editorial),
+    transform var(--dur-reveal) var(--ease-editorial);
+}
+
+[data-reveal='visible'],
+.no-js [data-reveal] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reading-progress {
+    animation: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .editorial-project-trigger:hover .editorial-media-frame > img,
+  .editorial-project-trigger:focus-visible .editorial-media-frame > img {
+    transform: none !important;
+  }
+}

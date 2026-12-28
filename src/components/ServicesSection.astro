@@ -1,0 +1,73 @@
+---
+import { SITE_DATA } from '../data/site';
+
+const { services } = SITE_DATA;
+---
+
+<section
+  id="servicos"
+  data-surface="dark"
+  class="section-pad below-fold-section"
+>
+  <div class="editorial-container flex flex-col gap-16 lg:gap-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-5 flex flex-col gap-4" data-reveal>
+        <p class="micro-label text-[var(--palette-bronze-dark)] m-0">
+          02 / {services.eyebrow}
+        </p>
+        <h2 class="heading-section text-[var(--palette-alabaster)]">
+          {services.title}
+        </h2>
+      </div>
+
+      <div class="lg:col-span-6 lg:col-start-7" data-reveal>
+        <p class="body-lead text-[var(--palette-warm-mist)] m-0">
+          {services.intro}
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 pt-8 border-t border-[var(--hairline-dark)]" data-reveal>
+      {services.disciplines.map((disc) => (
+        <div class="flex flex-col gap-3">
+          <span class="micro-label text-[var(--palette-bronze-dark)]">
+            {disc.code}
+          </span>
+          <h3 class="font-display font-normal text-[clamp(1.5rem,1.25rem+0.8vw,2rem)] leading-[1.18] tracking-[-0.01em] text-[var(--palette-alabaster)] m-0">
+            {disc.title}
+          </h3>
+          <p class="text-[0.9375rem] leading-[1.62] text-[var(--palette-warm-mist)] m-0 max-w-[44ch]">
+            {disc.description}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <ol class="flex flex-col list-none p-0 m-0" aria-label="Etapas do processo de projeto">
+      {services.steps.map((step) => (
+        <li
+          class="service-row py-8 sm:py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-[var(--grid-gap)] items-baseline"
+          data-reveal
+        >
+          <div class="lg:col-span-2">
+            <span class="font-display font-light text-[length:var(--text-chapter)] leading-none tabular-nums text-[var(--palette-bronze-dark)]">
+              {step.number}
+            </span>
+          </div>
+
+          <div class="lg:col-span-4">
+            <h3 class="service-row-title font-display font-normal text-[clamp(1.625rem,1.3rem+0.9vw,2.25rem)] leading-[1.16] tracking-[-0.01em] text-[var(--palette-alabaster)] m-0">
+              {step.title}
+            </h3>
+          </div>
+
+          <div class="lg:col-span-6">
+            <p class="body-prose text-[var(--palette-warm-mist)] m-0">
+              {step.description}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

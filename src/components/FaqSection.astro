@@ -1,0 +1,51 @@
+---
+import { SITE_DATA } from '../data/site';
+
+const { faq } = SITE_DATA;
+---
+
+<section
+  id="faq"
+  data-surface="limestone"
+  class="section-pad below-fold-section--compact"
+>
+  <div class="editorial-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-[var(--grid-gap)] items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-4" data-reveal>
+        <p class="micro-label text-[var(--palette-bronze-light)] m-0">
+          04 / {faq.eyebrow}
+        </p>
+        <h2 class="heading-section text-[var(--palette-ink)]">
+          {faq.title}
+        </h2>
+        <div class="w-10 h-px bg-[var(--palette-bronze-decor)] mt-2" aria-hidden="true"></div>
+      </div>
+
+      <div class="lg:col-span-7 lg:col-start-6" data-reveal>
+        {faq.items.map((item, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary class="faq-summary">
+              <span class="font-display font-medium text-[length:var(--text-h4)] leading-[1.3] tracking-[-0.01em] text-[var(--palette-ink)] pr-4">
+                {item.question}
+              </span>
+              <svg
+                class="faq-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <line x1="8" y1="1.5" x2="8" y2="14.5" stroke="currentColor" stroke-width="1.25" />
+                <line x1="1.5" y1="8" x2="14.5" y2="8" stroke="currentColor" stroke-width="1.25" />
+              </svg>
+            </summary>
+            <div class="pb-6 pr-8">
+              <p class="body-prose text-[var(--palette-slate)] m-0 max-w-[60ch]">
+                {item.answer}
+              </p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

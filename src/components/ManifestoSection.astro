@@ -1,0 +1,55 @@
+---
+import { SITE_DATA } from '../data/site';
+
+const { manifesto } = SITE_DATA;
+---
+
+<section
+  id="manifesto"
+  data-surface="limestone"
+  class="section-pad relative overflow-hidden"
+>
+  <div class="editorial-container relative">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-[var(--grid-gap)] items-start">
+      <div class="lg:col-span-3 relative flex flex-col gap-4" data-reveal>
+        <p class="micro-label text-[var(--palette-bronze-light)] m-0">
+          00 / {manifesto.eyebrow}
+        </p>
+        <span
+          class="hidden lg:block font-display font-light text-[clamp(7rem,12vw,11.5rem)] leading-[0.82] select-none pointer-events-none text-[var(--palette-ink)]/[0.07] -ml-2"
+          aria-hidden="true"
+        >
+          &amp;
+        </span>
+      </div>
+
+      <div class="lg:col-span-8 lg:col-start-4 flex flex-col gap-8" data-reveal>
+        <blockquote class="m-0 flex flex-col gap-5">
+          <p class="font-display font-light italic text-[length:var(--text-manifesto)] leading-[var(--leading-manifesto)] tracking-[var(--tracking-display)] text-[var(--palette-ink)] m-0">
+            “{manifesto.quote}”
+          </p>
+          <footer class="micro-label text-[var(--palette-slate)]">
+            — {manifesto.attribution}
+          </footer>
+        </blockquote>
+
+        <div class="w-12 h-px bg-[var(--palette-bronze-decor)]" aria-hidden="true"></div>
+
+        <p class="body-lead text-[var(--palette-slate)] m-0">
+          {manifesto.statement}
+        </p>
+
+        <ul class="list-none p-0 m-0 flex flex-wrap items-center gap-x-3 gap-y-2 pt-2">
+          {manifesto.pillars_inline.map((pillar, idx) => (
+            <li class="inline-flex items-center gap-3 micro-label text-[var(--palette-ink)]">
+              <span>{pillar}</span>
+              {idx < manifesto.pillars_inline.length - 1 && (
+                <span class="text-[var(--palette-bronze-decor)]" aria-hidden="true">·</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

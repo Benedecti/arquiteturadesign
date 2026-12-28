@@ -1,0 +1,45 @@
+---
+import { getImage } from 'astro:assets';
+import portraitImage from '../assets/sobre/ilka-celeghin-retrato.jpg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ManifestoSection from '../components/ManifestoSection.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import ContactFooter from '../components/ContactFooter.astro';
+import ProjectModal from '../components/ProjectModal.astro';
+import FloatingCta from '../components/FloatingCta.astro';
+import { SITE_URL } from '../data/seo-config';
+
+const portraitMeta = await getImage({
+  src: portraitImage,
+  width: 280,
+  format: 'webp',
+  quality: 88,
+});
+const portraitUrl = `${SITE_URL}${portraitMeta.src}`;
+---
+
+<BaseLayout portraitUrl={portraitUrl}>
+  <SiteHeader />
+
+  <main id="conteudo-principal">
+    <HeroSection />
+    <ManifestoSection />
+    <PortfolioSection />
+    <ServicesSection />
+    <AboutSection />
+    <FaqSection />
+  </main>
+
+  <ContactFooter />
+  <ProjectModal />
+  <FloatingCta />
+
+  <script>
+    import '../scripts/main.ts';
+  </script>
+</BaseLayout>

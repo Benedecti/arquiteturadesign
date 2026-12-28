@@ -1,0 +1,201 @@
+---
+import { getImage } from 'astro:assets';
+import { PORTFOLIO_CATEGORIES, PORTFOLIO_PROJECTS } from '../data/portfolio';
+import { SITE_DATA } from '../data/site';
+
+const { portfolioMeta } = SITE_DATA;
+
+const renderedProjects = await Promise.all(
+  PORTFOLIO_PROJECTS.map(async (project) => {
+    const widths = [400, 720, Math.min(project.cover.width, 900)].filter(
+      (v, i, a) => a.indexOf(v) === i && v <= project.cover.width
+    );
+    if (widths.length === 0) widths.push(project.cover.width);
+
+    const [avifSet, webpSet, fallback] = await Promise.all([
+      Promise.all(widths.map((w) => getImage({ src: project.cover.image, width: w, format: 'avif', quality: 52 }))),
+      Promise.all(widths.map((w) => getImage({ src: project.cover.image, width: w, format: 'webp', quality: 78 }))),
+      getImage({ src: project.cover.image, width: Math.min(project.cover.width, 800), format: 'jpeg', quality: 78 }),
+    ]);
+
+    return {
+      ...project,
+      coverAvifSrcset: avifSet.map((img, i) => `${img.src} ${widths[i]}w`).join(', '),
+      coverWebpSrcset: webpSet.map((img, i) => `${img.src} ${widths[i]}w`).join(', '),
+      coverFallbackSrc: fallback.src,
+    };
+  })
+);
+
+// Asymmetric 12-column magazine cadence matching photo native aspect ratios
+const desktopSlotClasses = [
+  'lg:col-span-7',
+  'lg:col-span-5 lg:mt-16',
+  'lg:col-span-5',
+  'lg:col-span-6 lg:col-start-7 lg:mt-12',
+  'lg:col-span-6',
+  'lg:col-span-5 lg:col-start-8 lg:mt-8',
+  'lg:col-span-5 lg:mt-14',
+  'lg:col-span-7',
+];
+
+const aspectClasses = [
+  'aspect-[3/2]',
+  'aspect-square',
+  'aspect-square',
+  'aspect-[6/5]',
+  'aspect-square',
+  'aspect-[3/4]',
+  'aspect-[6/5]',
+  'aspect-[4/3]',
+];
+---
+
+<section
+  id="projetos"
+  data-surface="light"
+  class="section-pad below-fold-section"
+>
+  <div class="editorial-container flex flex-col gap-12 lg:gap-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-6 flex flex-col gap-4" data-reveal>
+        <p class="micro-label text-[var(--palette-bronze-light)] m-0">
+          01 / {portfolioMeta.eyebrow}
+        </p>
+        <h2 class="heading-section text-[var(--palette-ink)]">
+          {portfolioMeta.title}
+        </h2>
+      </div>
+
+      <div class="lg:col-span-5 lg:col-start-8 flex flex-col gap-6" data-reveal>
+        <p class="body-prose text-[var(--palette-slate)] m-0">
+          {portfolioMeta.intro}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-y border-[var(--hairline-light)] py-2">
+      <div
+        role="group"
+        aria-label="Filtrar projetos por categoria"
+        class="flex flex-wrap items-center gap-x-6 gap-y-1"
+      >
+        {PORTFOLIO_CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter-btn={cat.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <span>{cat.label}</span>
+            <span class="tabular-nums text-[var(--palette-slate)]">({cat.count})</span>
+          </button>
+        ))}
+      </div>
+
+      <p
+        id="portfolio-status"
+        class="text-[0.8125rem] text-[var(--palette-slate)] m-0 tabular-nums"
+        aria-live="polite"
+      >
+        Exibindo {renderedProjects.length} séries curadas
+      </p>
+    </div>
+
+    <div
+      id="portfolio-grid"
+      data-filter-active="false"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-[var(--grid-gap)] gap-y-14 lg:gap-y-24 items-start"
+    >
+      {renderedProjects.map((project, index) => {
+        const slotClass = desktopSlotClasses[index % desktopSlotClasses.length];
+        const aspectClass = aspectClasses[index % aspectClasses.length];
+        const isLargeSlot = index === 0 || index === 7;
+        const sizesAttr = isLargeSlot
+          ? '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 58vw'
+          : '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 42vw';
+
+        return (
+          <article
+            id={`projeto-${project.slug}`}
+            class={`portfolio-card ${slotClass}`}
+            data-project-card
+            data-category={project.category}
+            data-filtered-out="false"
+            data-reveal
+          >
+            <button
+              type="button"
+              class="editorial-project-trigger group"
+              data-open-project={project.slug}
+              aria-haspopup="dialog"
+              aria-controls="project-dialog"
+            >
+              <div class={`editorial-media-frame w-full ${aspectClass}`}>
+                <picture class="block w-full h-full">
+                  <source type="image/avif" srcset={project.coverAvifSrcset} sizes={sizesAttr} />
+                  <source type="image/webp" srcset={project.coverWebpSrcset} sizes={sizesAttr} />
+                  <img
+                    src={project.coverFallbackSrc}
+                    width={project.cover.width}
+                    height={project.cover.height}
+                    alt={project.cover.alt}
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover"
+                  />
+                </picture>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-[var(--hairline-light)] flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span class="micro-label text-[var(--palette-bronze-light)]">
+                      {project.categoryLabel}
+                    </span>
+                    <span class="text-[var(--palette-slate)] text-[0.75rem]" aria-hidden="true">·</span>
+                    <span class="text-[0.8125rem] text-[var(--palette-slate)] tabular-nums">
+                      {project.photos.length} {project.photos.length === 1 ? 'foto' : 'fotos'}
+                    </span>
+                  </div>
+                  <h3 class="heading-project text-[var(--palette-ink)]">
+                    {project.title}
+                  </h3>
+                  <p class="text-[0.9375rem] leading-[1.55] text-[var(--palette-slate)] m-0 max-w-[54ch] pt-1">
+                    {project.summary}
+                  </p>
+                </div>
+
+                <span
+                  class="project-arrow shrink-0 font-display text-[1.5rem] leading-none text-[var(--palette-bronze-light)] mt-1"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+              </div>
+            </button>
+          </article>
+        );
+      })}
+    </div>
+
+    <p class="text-[0.8125rem] leading-[1.55] text-[var(--palette-slate)] m-0 pt-6 border-t border-[var(--hairline-light)] max-w-[68ch]">
+      {portfolioMeta.disclaimerSpecs}
+    </p>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 1024px) {
+    #portfolio-grid[data-filter-active='true'] .portfolio-card {
+      grid-column: span 6 / span 6;
+      grid-column-start: auto;
+      margin-top: 0;
+    }
+
+    #portfolio-grid[data-filter-active='single'] .portfolio-card {
+      grid-column: 3 / span 8;
+      margin-top: 0;
+    }
+  }
+</style>

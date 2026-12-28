@@ -1,0 +1,134 @@
+---
+import { SITE_DATA } from '../data/site';
+
+const navItems = SITE_DATA.navigation.items;
+---
+
+<div class="reading-progress" aria-hidden="true"></div>
+
+<a class="skip-link" href="#conteudo-principal">
+  Ir para o conteúdo principal
+</a>
+
+<header class="site-header" id="site-header" data-scrolled="false">
+  <div class="editorial-container flex items-center justify-between gap-4">
+    <a
+      href="#inicio"
+      class="touch-target inline-flex items-center gap-2.5 no-underline text-current shrink-0"
+      aria-label="A&D Arquitetura & Design — Ilka Celeghin (Início)"
+    >
+      <span
+        class="font-display text-[1.5rem] leading-none tracking-tight inline-flex items-center"
+        aria-hidden="true"
+      >
+        <span class="font-normal">A</span>
+        <span class="italic font-light text-[1.625rem] -mx-0.5 text-[var(--palette-bronze-dark)] header-amp">&amp;</span>
+        <span class="font-normal">D</span>
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="micro-label tracking-[0.18em] text-[0.75rem]">Arquitetura &amp; Design</span>
+      </span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-6" aria-label="Navegação principal">
+      {navItems.map((item) => (
+        <a href={item.href} class="nav-link" data-nav-link={item.href.replace('#', '')}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      class="lg:hidden touch-target inline-flex items-center justify-center gap-2 bg-transparent border-0 cursor-pointer px-2 -mr-2"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Abrir menu de navegação"
+    >
+      <span class="micro-label">Menu</span>
+      <svg
+        width="20"
+        height="14"
+        viewBox="0 0 20 14"
+        fill="none"
+        aria-hidden="true"
+        class="shrink-0"
+      >
+        <line x1="0" y1="2" x2="20" y2="2" stroke="currentColor" stroke-width="1.25" />
+        <line x1="6" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="1.25" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div
+  id="mobile-menu"
+  class="mobile-menu-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu principal"
+  aria-hidden="true"
+  data-open="false"
+>
+  <div class="flex items-center justify-between h-16 border-b border-[var(--hairline-dark)]">
+    <span class="micro-label text-[var(--palette-warm-mist)]">
+      {SITE_DATA.brand.studio_name}
+    </span>
+    <button
+      type="button"
+      id="mobile-menu-close"
+      class="touch-target inline-flex items-center justify-center gap-2 bg-transparent border-0 cursor-pointer text-[var(--palette-alabaster)] px-2 -mr-2"
+      aria-label="Fechar menu de navegação"
+    >
+      <span class="micro-label">Fechar</span>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <line x1="2" y1="2" x2="16" y2="16" stroke="currentColor" stroke-width="1.25" />
+        <line x1="16" y1="2" x2="2" y2="16" stroke="currentColor" stroke-width="1.25" />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="my-auto py-8 flex flex-col gap-1" aria-label="Navegação mobile">
+    {navItems.map((item, idx) => (
+      <a
+        href={item.href}
+        data-mobile-nav-link
+        class="group flex items-baseline gap-4 py-2.5 min-h-[48px] no-underline text-[var(--palette-alabaster)] border-b border-[var(--hairline-dark)]/60"
+      >
+        <span class="font-display text-[1.25rem] tabular-nums text-[var(--palette-bronze-dark)] w-8 shrink-0">
+          {String(idx + 1).padStart(2, '0')}
+        </span>
+        <span class="font-display font-light text-[clamp(2rem,8vw,3rem)] leading-[1.1] tracking-[-0.02em]">
+          {item.label}
+        </span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="pt-6 border-t border-[var(--hairline-dark)] flex flex-col gap-3">
+    <a
+      href={SITE_DATA.contact.phone_href}
+      class="touch-target inline-flex items-center text-[var(--palette-alabaster)] no-underline text-[1rem] tracking-wide"
+    >
+      {SITE_DATA.contact.phone_display}
+    </a>
+    <p class="text-[0.8125rem] text-[var(--palette-warm-mist)] m-0">
+      {SITE_DATA.contact.address}
+    </p>
+    <a
+      href={SITE_DATA.contact.pinterest_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="touch-target inline-flex items-center gap-2 micro-label text-[var(--palette-bronze-dark)] no-underline"
+    >
+      Pinterest <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .site-header[data-scrolled='true'] .header-amp {
+    color: var(--palette-bronze-light);
+  }
+</style>
