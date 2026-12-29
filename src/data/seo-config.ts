@@ -250,7 +250,7 @@ export const FAQ_ITEMS: readonly FaqSchemaEntry[] = [
   {
     question: 'Onde o escritório está localizado?',
     answer:
-      'O escritório fica na Av. dos Bancários, 44, em Santos — SP. Para confirmar a possibilidade de atendimento em outras cidades da região ou do estado, entre em contato diretamente pelo formulário ou telefone.',
+      'O escritório fica na Av. dos Bancários, 41, cj 11, em Santos — SP. Para confirmar a possibilidade de atendimento em outras cidades da região ou do estado, entre em contato diretamente pelo formulário ou telefone.',
   },
   {
     question: 'É possível contratar arquitetura e design de interiores de forma integrada?',
@@ -379,7 +379,7 @@ export function buildJsonLd(options: BuildJsonLdOptions = {}): JsonLdGraph {
     image: { '@id': ENTITY_IDS.primaryImage },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Av. dos Bancários, 44',
+      streetAddress: 'Av. dos Bancários, 41, cj 11',
       addressLocality: 'Santos',
       addressRegion: 'SP',
       addressCountry: 'BR',

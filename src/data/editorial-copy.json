@@ -1181,10 +1181,10 @@
     ],
     "portrait": {
       "path": "/home/antigravity/extraction/raw-assets/sobre/ilka-celeghin-retrato.jpg",
-      "width": 280,
-      "height": 280,
-      "alt": "Retrato da arquiteta e designer de interiores Ilka Celeghin, de Santos, SP",
-      "sizing_warning": "Resolução nativa 280×280 px — exibir em moldura contida (máx. ~280–340px) até que o cliente forneça foto em alta resolução."
+      "width": 900,
+      "height": 1200,
+      "alt": "Retrato editorial contemporâneo da arquiteta e designer de interiores Ilka Celeghin em estúdio de arquitetura, Santos, SP",
+      "sizing_warning": "Retrato editorial atualizado em alta resolução (900×1200 px, proporção 3:4). Original do Wix preservado em /home/antigravity/extraction/raw-assets/sobre/ilka-celeghin-retrato.jpg."
     }
   },
   "faq": {
@@ -1197,7 +1197,7 @@
       },
       {
         "question": "Onde o escritório está localizado?",
-        "answer": "O escritório fica na Av. dos Bancários, 44, em Santos — SP. Para confirmar a possibilidade de atendimento em outras cidades da região ou do estado, entre em contato diretamente pelo formulário ou telefone."
+        "answer": "O escritório fica na Av. dos Bancários, 41, cj 11, em Santos — SP. Para confirmar a possibilidade de atendimento em outras cidades da região ou do estado, entre em contato diretamente pelo formulário ou telefone."
       },
       {
         "question": "É possível contratar arquitetura e design de interiores de forma integrada?",
@@ -1227,7 +1227,7 @@
     "whatsapp_note": "Não cadastrado no Wix original — configurar número real antes de ativar link/botão WhatsApp concierge.",
     "email": null,
     "email_note": "Não publicado no Wix original — configurar endpoint Web3Forms/Formspree ou e-mail oficial antes do deploy.",
-    "address": "Av. dos Bancários, 44 — Santos, SP",
+    "address": "Av. dos Bancários, 41, cj 11 — Santos, SP",
     "pinterest_url": "https://br.pinterest.com/ilkabrigitterau/",
     "form": {
       "fields": [

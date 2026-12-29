@@ -5,11 +5,14 @@ import { SITE_DATA } from '../data/site';
 
 const { about } = SITE_DATA;
 
-const [avifPortrait, webpPortrait, jpgPortrait] = await Promise.all([
-  getImage({ src: portraitImage, width: 280, format: 'avif', quality: 58 }),
-  getImage({ src: portraitImage, width: 280, format: 'webp', quality: 82 }),
-  getImage({ src: portraitImage, width: 280, format: 'jpeg', quality: 84 }),
-]);
+const [avifPortrait420, avifPortrait840, webpPortrait420, webpPortrait840, jpgPortrait] =
+  await Promise.all([
+    getImage({ src: portraitImage, width: 420, format: 'avif', quality: 64 }),
+    getImage({ src: portraitImage, width: 840, format: 'avif', quality: 64 }),
+    getImage({ src: portraitImage, width: 420, format: 'webp', quality: 84 }),
+    getImage({ src: portraitImage, width: 840, format: 'webp', quality: 84 }),
+    getImage({ src: portraitImage, width: 420, format: 'jpeg', quality: 86 }),
+  ]);
 ---
 
 <section
@@ -20,28 +23,36 @@ const [avifPortrait, webpPortrait, jpgPortrait] = await Promise.all([
   <div class="editorial-container">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-[var(--grid-gap)] items-center">
       <div class="lg:col-span-5 flex justify-center lg:justify-start" data-reveal>
-        <figure class="m-0 w-full max-w-[380px] bg-[var(--palette-limestone)] p-6 sm:p-10 border border-[var(--hairline-light)] flex flex-col items-center gap-5">
+        <figure class="m-0 w-full max-w-[420px] bg-[var(--palette-limestone)] p-4 sm:p-6 border border-[var(--hairline-light)] flex flex-col items-center gap-4">
           <div
-            class="w-full max-w-[280px] aspect-square overflow-hidden bg-[var(--palette-ivory)] border border-[var(--hairline-light)]"
+            class="w-full aspect-[3/4] overflow-hidden bg-[var(--palette-ivory)] border border-[var(--hairline-light)]"
           >
             <div data-parallax-portrait class="w-full h-full will-change-transform">
               <picture class="block w-full h-full">
-                <source type="image/avif" srcset={avifPortrait.src} />
-                <source type="image/webp" srcset={webpPortrait.src} />
+                <source
+                  type="image/avif"
+                  srcset={`${avifPortrait420.src} 420w, ${avifPortrait840.src} 840w`}
+                  sizes="(min-width: 1024px) 372px, (min-width: 640px) 372px, calc(100vw - 4.5rem)"
+                />
+                <source
+                  type="image/webp"
+                  srcset={`${webpPortrait420.src} 420w, ${webpPortrait840.src} 840w`}
+                  sizes="(min-width: 1024px) 372px, (min-width: 640px) 372px, calc(100vw - 4.5rem)"
+                />
                 <img
                   src={jpgPortrait.src}
-                  width="280"
-                  height="280"
+                  width="420"
+                  height="560"
                   alt={about.portrait.alt}
                   loading="lazy"
                   decoding="async"
-                  class="w-full h-full object-cover object-top scale-[1.08]"
+                  class="w-full h-full object-cover object-top scale-[1.06]"
                 />
               </picture>
             </div>
           </div>
 
-          <figcaption class="w-full max-w-[280px] pt-3 border-t border-[var(--hairline-light)] flex items-baseline justify-between gap-3">
+          <figcaption class="w-full pt-3 border-t border-[var(--hairline-light)] flex items-baseline justify-between gap-3">
             <span class="micro-label text-[var(--palette-ink)]">{about.title}</span>
             <span class="text-[0.75rem] text-[var(--palette-slate)] tabular-nums">FAU 1985</span>
           </figcaption>
