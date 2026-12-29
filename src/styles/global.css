@@ -591,155 +591,66 @@
   color: var(--palette-charcoal);
 }
 
-/* Guggenheim Hero Pinned 5-Scroll Museum Stage (GPU-composited) */
-.hero-pin-track {
-  --hero-pin-distance: 1400px;
-  height: calc(100svh + var(--hero-pin-distance));
-}
-
-@media (max-width: 767px) {
-  .hero-pin-track {
-    --hero-pin-distance: 950px;
-  }
-}
-
-.hero-parallax-stage {
-  --hero-scroll: 0;
-  --hero-arc: 0;
-  --hero-px: max(calc(100vw / 1800), calc(100svh / 1198));
-}
-
-.hero-parallax-canvas {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform: scale(calc(1.085 - var(--hero-scroll, 0) * 0.04))
-    translate3d(0, calc(var(--hero-scroll, 0) * -12px), 0);
-  transform-origin: center center;
-  will-change: transform;
-}
-
-.hero-parallax-layer {
+/* Hero Seamless Looping Background Video */
+.hero-bg-video {
   position: absolute;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center center;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-editorial);
 }
 
-.hero-walkers-r1-left {
-  transform: translate3d(
-    calc(var(--hero-scroll, 0) * 84 * var(--hero-px)),
-    calc((var(--hero-scroll, 0) * -58 + var(--hero-arc, 0) * -5) * var(--hero-px)),
-    0
-  );
-  will-change: transform;
+.hero-bg-video[data-playing='true'] {
+  opacity: 1;
 }
 
-.hero-walkers-r1-mid {
-  transform: translate3d(
-    calc(var(--hero-scroll, 0) * 134 * var(--hero-px)),
-    calc((var(--hero-scroll, 0) * 24 + var(--hero-arc, 0) * -6) * var(--hero-px)),
-    0
-  );
-  will-change: transform;
-}
-
-.hero-walkers-r1-right {
-  transform: translate3d(
-    calc(var(--hero-scroll, 0) * 145 * var(--hero-px)),
-    calc((var(--hero-scroll, 0) * 52 + var(--hero-arc, 0) * -6) * var(--hero-px)),
-    0
-  );
-  will-change: transform;
-}
-
-.hero-walkers-r2-right {
-  transform: translate3d(
-    calc(var(--hero-scroll, 0) * 128 * var(--hero-px)),
-    calc((var(--hero-scroll, 0) * 48 + var(--hero-arc, 0) * -5) * var(--hero-px)),
-    0
-  );
-  will-change: transform;
-}
-
-.hero-walkers-outer-up {
-  transform: translate3d(
-    calc(var(--hero-scroll, 0) * 16 * var(--hero-px)),
-    calc(var(--hero-scroll, 0) * -185 * var(--hero-px)),
-    0
-  );
-  will-change: transform;
-}
-
-.hero-walkers-outer-low {
-  transform: translate3d(
-    calc(var(--hero-scroll, 0) * -46 * var(--hero-px)),
-    calc(var(--hero-scroll, 0) * -124 * var(--hero-px)),
-    0
-  );
-  will-change: transform;
-}
-
-.hero-walkers-floor-a {
-  transform: translate3d(
-    calc(var(--hero-scroll, 0) * -110 * var(--hero-px)),
-    calc(var(--hero-scroll, 0) * 120 * var(--hero-px)),
-    0
-  );
-  will-change: transform;
-}
-
-.hero-walkers-floor-b {
-  transform: translate3d(
-    calc(var(--hero-scroll, 0) * -128 * var(--hero-px)),
-    calc(var(--hero-scroll, 0) * -96 * var(--hero-px)),
-    0
-  );
-  will-change: transform;
-}
-
-/* High-clarity architectural 5-step museum scroll HUD */
-.hero-scroll-hud {
+.hero-video-toggle {
   display: inline-flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.625rem 0.875rem;
-  border: 1px solid rgba(246, 244, 240, 0.22);
+  align-items: center;
+  gap: 0.45rem;
+  min-height: var(--touch-target-min);
+  padding: 0.375rem 0.75rem;
+  border: 1px solid rgba(246, 244, 240, 0.24);
   border-radius: var(--radius-hair);
-  background-color: rgba(23, 22, 20, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(23, 22, 20, 0.48);
+  color: var(--palette-alabaster);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-editorial),
+    background-color var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial);
 }
 
-.hero-scroll-steps {
-  display: grid;
-  width: 100%;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.35rem;
+.hero-video-toggle:hover {
+  border-color: var(--palette-bronze-dark);
+  color: var(--palette-bronze-dark-hover);
 }
 
-.hero-scroll-step {
-  height: 3px;
-  background-color: rgba(246, 244, 240, 0.28);
-  transition: background-color 180ms var(--ease-editorial);
-}
-
-.hero-scroll-step[data-active='true'] {
+.hero-video-toggle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
   background-color: var(--palette-bronze-dark);
 }
+
+.hero-video-toggle[aria-pressed='true'] .hero-video-toggle-dot {
+  background-color: rgba(246, 244, 240, 0.38);
+}
 }
 
-/* Reduced motion safety: lock full-viewport camera zoom/pan while preserving direct scroll-linked visitor motion */
+/* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue-line {
     animation: none !important;
-  }
-
-  .hero-parallax-canvas {
-    transform: scale(1.06) !important;
-    transition: none !important;
   }
 
   .service-row:hover .service-row-title,
