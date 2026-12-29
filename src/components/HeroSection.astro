@@ -1,9 +1,12 @@
 ---
 import { getImage } from 'astro:assets';
 import heroCleanImage from '../assets/hero/guggenheim-hero-clean.jpg';
-import walkersCwImage from '../assets/hero/guggenheim-walkers-cw.png';
-import walkersCcwImage from '../assets/hero/guggenheim-walkers-ccw.png';
-import walkersLeftImage from '../assets/hero/guggenheim-walkers-left.png';
+import walkersR1Image from '../assets/hero/guggenheim-walkers-r1.png';
+import walkersR2Image from '../assets/hero/guggenheim-walkers-r2.png';
+import walkersR3Image from '../assets/hero/guggenheim-walkers-r3.png';
+import walkersOuterImage from '../assets/hero/guggenheim-walkers-outer.png';
+import walkersFaImage from '../assets/hero/guggenheim-walkers-fa.png';
+import walkersFbImage from '../assets/hero/guggenheim-walkers-fb.png';
 import parapetsOccluderImage from '../assets/hero/guggenheim-parapets-occluder.png';
 import { SITE_DATA } from '../data/site';
 
@@ -12,7 +15,7 @@ const { hero } = SITE_DATA;
 const heroWidths = [480, 640, 960, 1280, 1440, 1800];
 const layerWidths = [960, 1440, 1800];
 
-const buildAlphaLayer = async (src: typeof walkersCwImage) => {
+const buildAlphaLayer = async (src: typeof walkersR1Image) => {
   const [webpSet, fallback] = await Promise.all([
     Promise.all(
       layerWidths.map((w) => getImage({ src, width: w, format: 'webp', quality: 82 }))
@@ -25,157 +28,163 @@ const buildAlphaLayer = async (src: typeof walkersCwImage) => {
   };
 };
 
-const [avifSet, webpSet, jpgFallback, layerCw, layerCcw, layerLeft, layerOccluder] =
-  await Promise.all([
-    Promise.all(
-      heroWidths.map((w) => getImage({ src: heroCleanImage, width: w, format: 'avif', quality: 52 }))
-    ),
-    Promise.all(
-      heroWidths.map((w) => getImage({ src: heroCleanImage, width: w, format: 'webp', quality: 76 }))
-    ),
-    getImage({ src: heroCleanImage, width: 1280, format: 'jpeg', quality: 78 }),
-    buildAlphaLayer(walkersCwImage),
-    buildAlphaLayer(walkersCcwImage),
-    buildAlphaLayer(walkersLeftImage),
-    buildAlphaLayer(parapetsOccluderImage),
-  ]);
+const [
+  avifSet,
+  webpSet,
+  jpgFallback,
+  layerR1,
+  layerR2,
+  layerR3,
+  layerOuter,
+  layerFa,
+  layerFb,
+  layerOccluder,
+] = await Promise.all([
+  Promise.all(
+    heroWidths.map((w) => getImage({ src: heroCleanImage, width: w, format: 'avif', quality: 52 }))
+  ),
+  Promise.all(
+    heroWidths.map((w) => getImage({ src: heroCleanImage, width: w, format: 'webp', quality: 76 }))
+  ),
+  getImage({ src: heroCleanImage, width: 1280, format: 'jpeg', quality: 78 }),
+  buildAlphaLayer(walkersR1Image),
+  buildAlphaLayer(walkersR2Image),
+  buildAlphaLayer(walkersR3Image),
+  buildAlphaLayer(walkersOuterImage),
+  buildAlphaLayer(walkersFaImage),
+  buildAlphaLayer(walkersFbImage),
+  buildAlphaLayer(parapetsOccluderImage),
+]);
 
 const avifSrcset = avifSet.map((img, i) => `${img.src} ${heroWidths[i]}w`).join(', ');
 const webpSrcset = webpSet.map((img, i) => `${img.src} ${heroWidths[i]}w`).join(', ');
+
+const walkerLayers = [
+  { cls: 'hero-walkers-r1', data: layerR1 },
+  { cls: 'hero-walkers-r2', data: layerR2 },
+  { cls: 'hero-walkers-r3', data: layerR3 },
+  { cls: 'hero-walkers-outer', data: layerOuter },
+  { cls: 'hero-walkers-fa', data: layerFa },
+  { cls: 'hero-walkers-fb', data: layerFb },
+];
 ---
 
 <section
   id="inicio"
-  class="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-end bg-[var(--palette-charcoal)] text-[var(--palette-alabaster)]"
+  class="hero-pin-track relative w-full bg-[var(--palette-charcoal)] text-[var(--palette-alabaster)]"
 >
-  <div id="hero-parallax-stage" class="hero-parallax-stage absolute inset-0 z-0 overflow-hidden">
-    <div class="hero-parallax-canvas">
-      <picture class="block w-full h-full">
-        <source type="image/avif" srcset={avifSrcset} sizes="100vw" />
-        <source type="image/webp" srcset={webpSrcset} sizes="100vw" />
-        <img
-          src={jpgFallback.src}
-          width={heroCleanImage.width}
-          height={heroCleanImage.height}
-          alt={hero.image.alt}
-          loading="eager"
-          fetchpriority="high"
-          decoding="sync"
-          class="w-full h-full object-cover object-center"
-        />
-      </picture>
+  <div class="hero-sticky-viewport sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-end">
+    <div id="hero-parallax-stage" class="hero-parallax-stage absolute inset-0 z-0 overflow-hidden">
+      <div class="hero-parallax-canvas">
+        <picture class="block w-full h-full">
+          <source type="image/avif" srcset={avifSrcset} sizes="100vw" />
+          <source type="image/webp" srcset={webpSrcset} sizes="100vw" />
+          <img
+            src={jpgFallback.src}
+            width={heroCleanImage.width}
+            height={heroCleanImage.height}
+            alt={hero.image.alt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+            class="w-full h-full object-cover object-center"
+          />
+        </picture>
 
-      <picture class="hero-parallax-layer hero-walkers-cw" aria-hidden="true">
-        <source type="image/webp" srcset={layerCw.webpSrcset} sizes="100vw" />
-        <img
-          src={layerCw.fallbackSrc}
-          width={heroCleanImage.width}
-          height={heroCleanImage.height}
-          alt=""
-          loading="eager"
-          decoding="async"
-          class="w-full h-full object-cover object-center"
-        />
-      </picture>
+        {walkerLayers.map((layer) => (
+          <picture class={`hero-parallax-layer ${layer.cls}`} aria-hidden="true">
+            <source type="image/webp" srcset={layer.data.webpSrcset} sizes="100vw" />
+            <img
+              src={layer.data.fallbackSrc}
+              width={heroCleanImage.width}
+              height={heroCleanImage.height}
+              alt=""
+              loading="eager"
+              decoding="async"
+              class="w-full h-full object-cover object-center"
+            />
+          </picture>
+        ))}
 
-      <picture class="hero-parallax-layer hero-walkers-ccw" aria-hidden="true">
-        <source type="image/webp" srcset={layerCcw.webpSrcset} sizes="100vw" />
-        <img
-          src={layerCcw.fallbackSrc}
-          width={heroCleanImage.width}
-          height={heroCleanImage.height}
-          alt=""
-          loading="eager"
-          decoding="async"
-          class="w-full h-full object-cover object-center"
-        />
-      </picture>
-
-      <picture class="hero-parallax-layer hero-walkers-left" aria-hidden="true">
-        <source type="image/webp" srcset={layerLeft.webpSrcset} sizes="100vw" />
-        <img
-          src={layerLeft.fallbackSrc}
-          width={heroCleanImage.width}
-          height={heroCleanImage.height}
-          alt=""
-          loading="eager"
-          decoding="async"
-          class="w-full h-full object-cover object-center"
-        />
-      </picture>
-
-      <picture class="hero-parallax-layer hero-parapets-occluder" aria-hidden="true">
-        <source type="image/webp" srcset={layerOccluder.webpSrcset} sizes="100vw" />
-        <img
-          src={layerOccluder.fallbackSrc}
-          width={heroCleanImage.width}
-          height={heroCleanImage.height}
-          alt=""
-          loading="eager"
-          decoding="async"
-          class="w-full h-full object-cover object-center"
-        />
-      </picture>
-    </div>
-    <div
-      class="absolute inset-0 pointer-events-none"
-      style="background: linear-gradient(180deg, rgba(23,22,20,0.72) 0%, rgba(23,22,20,0.28) 26%, rgba(23,22,20,0.62) 52%, rgba(23,22,20,0.88) 100%);"
-      aria-hidden="true"
-    ></div>
-    <div
-      class="absolute inset-0 pointer-events-none hidden sm:block"
-      style="background: radial-gradient(ellipse 72% 68% at 14% 78%, rgba(23,22,20,0.76) 0%, rgba(23,22,20,0.48) 48%, rgba(23,22,20,0) 100%);"
-      aria-hidden="true"
-    ></div>
-    <div
-      class="absolute inset-0 pointer-events-none sm:hidden"
-      style="background: linear-gradient(180deg, rgba(23,22,20,0.18) 0%, rgba(23,22,20,0.58) 38%, rgba(23,22,20,0.82) 72%, rgba(23,22,20,0.92) 100%);"
-      aria-hidden="true"
-    ></div>
-  </div>
-
-  <div class="relative z-10 editorial-container pt-28 pb-10 sm:pb-14 lg:pb-16 flex flex-col justify-end">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-      <div class="lg:col-span-8 flex flex-col gap-5 sm:gap-6">
-        <p class="micro-label text-[var(--palette-bronze-dark)] m-0">
-          {hero.eyebrow}
-        </p>
-
-        <div class="flex flex-col gap-2">
-          <h1 class="hero-title text-[var(--palette-alabaster)] m-0">
-            Arquitetura <span class="italic font-light text-[var(--palette-bronze-dark)]">&amp;</span> Design
-          </h1>
-          <p class="font-display text-[clamp(1.5rem,1.2rem+1.1vw,2.25rem)] font-light tracking-[-0.01em] text-[var(--palette-alabaster)]/92 m-0">
-            {hero.subtitle}
-          </p>
-        </div>
-
-        <p class="body-lead text-[var(--palette-alabaster)]/90 m-0 max-w-[52ch]">
-          {hero.lead}
-        </p>
-
-        <div class="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
-          <a href={hero.primary_cta.href} class="btn-editorial-light">
-            <span>{hero.primary_cta.label}</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href={hero.secondary_cta.href} class="btn-text-link-on-dark">
-            <span>{hero.secondary_cta.label}</span>
-          </a>
-        </div>
+        <picture class="hero-parallax-layer hero-parapets-occluder" aria-hidden="true">
+          <source type="image/webp" srcset={layerOccluder.webpSrcset} sizes="100vw" />
+          <img
+            src={layerOccluder.fallbackSrc}
+            width={heroCleanImage.width}
+            height={heroCleanImage.height}
+            alt=""
+            loading="eager"
+            decoding="async"
+            class="w-full h-full object-cover object-center"
+          />
+        </picture>
       </div>
 
-      <div class="lg:col-span-4 flex flex-col lg:items-end justify-end gap-5">
-        <div class="hidden sm:flex items-center gap-4">
-          <span class="micro-label text-[var(--palette-alabaster)]/80">
-            {hero.scroll_cue}
-          </span>
-          <span class="scroll-cue-line" aria-hidden="true"></span>
+      {/* Museum-Focus Scrims: keep central rotunda & upper ramps luminous while guaranteeing AA text contrast */}
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="background: linear-gradient(180deg, rgba(23,22,20,0.72) 0%, rgba(23,22,20,0.22) 15%, rgba(23,22,20,0.04) 32%, rgba(23,22,20,0.16) 72%, rgba(23,22,20,0.82) 100%);"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="absolute inset-0 pointer-events-none hidden sm:block"
+        style="background: radial-gradient(ellipse 60% 72% at 14% 78%, rgba(23,22,20,0.88) 0%, rgba(23,22,20,0.62) 48%, rgba(23,22,20,0) 100%), radial-gradient(ellipse 36% 28% at 92% 94%, rgba(23,22,20,0.62) 0%, rgba(23,22,20,0) 100%);"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="absolute inset-0 pointer-events-none sm:hidden"
+        style="background: linear-gradient(180deg, rgba(23,22,20,0.42) 0%, rgba(23,22,20,0.08) 22%, rgba(23,22,20,0.18) 48%, rgba(23,22,20,0.84) 76%, rgba(23,22,20,0.94) 100%);"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <div class="relative z-10 editorial-container pt-28 pb-10 sm:pb-14 lg:pb-16 flex flex-col justify-end">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 flex flex-col gap-5 sm:gap-6">
+          <p class="micro-label text-[var(--palette-bronze-dark)] m-0">
+            {hero.eyebrow}
+          </p>
+
+          <div class="flex flex-col gap-2">
+            <h1 class="hero-title text-[var(--palette-alabaster)] m-0">
+              Arquitetura <span class="italic font-light text-[var(--palette-bronze-dark)]">&amp;</span> Design
+            </h1>
+            <p class="font-display text-[clamp(1.5rem,1.2rem+1.1vw,2.25rem)] font-light tracking-[-0.01em] text-[var(--palette-alabaster)]/92 m-0">
+              {hero.subtitle}
+            </p>
+          </div>
+
+          <p class="body-lead text-[var(--palette-alabaster)]/90 m-0 max-w-[52ch]">
+            {hero.lead}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+            <a href={hero.primary_cta.href} class="btn-editorial-light">
+              <span>{hero.primary_cta.label}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href={hero.secondary_cta.href} class="btn-text-link-on-dark">
+              <span>{hero.secondary_cta.label}</span>
+            </a>
+          </div>
         </div>
 
-        <p class="text-[0.75rem] leading-[1.45] text-[var(--palette-warm-mist)] m-0 lg:text-right max-w-[34ch]">
-          {hero.image.credit}
-        </p>
+        <div class="lg:col-span-4 flex flex-col lg:items-end justify-end gap-5">
+          <div class="flex items-center gap-4">
+            <span class="micro-label text-[var(--palette-alabaster)]/85">
+              {hero.scroll_cue}
+            </span>
+            <span class="hero-scroll-steps" aria-hidden="true">
+              {[1, 2, 3, 4, 5].map((step) => (
+                <span class="hero-scroll-step" data-hero-step={step} data-active="false"></span>
+              ))}
+            </span>
+          </div>
+
+          <p class="text-[0.75rem] leading-[1.45] text-[var(--palette-warm-mist)] m-0 lg:text-right max-w-[34ch]">
+            {hero.image.credit}
+          </p>
+        </div>
       </div>
     </div>
   </div>

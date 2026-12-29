@@ -591,17 +591,32 @@
   color: var(--palette-charcoal);
 }
 
-/* Guggenheim Hero 2.5D subtle walking parallax (GPU-composited) */
+/* Guggenheim Hero Pinned 5-Scroll Museum Stage (GPU-composited) */
+.hero-pin-track {
+  --hero-pin-distance: 480px;
+  height: calc(100svh + var(--hero-pin-distance));
+}
+
+@media (max-width: 767px) {
+  .hero-pin-track {
+    --hero-pin-distance: 360px;
+  }
+}
+
 .hero-parallax-stage {
   --hero-scroll: 0;
+  --hero-arc: 0;
+  --hero-px: max(calc(100vw / 1800), calc(100svh / 1198));
 }
 
 .hero-parallax-canvas {
   position: relative;
   width: 100%;
   height: 100%;
-  transform: translate3d(0, calc(var(--hero-scroll, 0) * 16px), 0) scale(1.04);
+  transform: scale(calc(1.075 - var(--hero-scroll, 0) * 0.035))
+    translate3d(0, calc(var(--hero-scroll, 0) * -10px), 0);
   transform-origin: center center;
+  transition: transform 90ms linear;
   will-change: transform;
 }
 
@@ -612,33 +627,81 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+  transition: transform 90ms linear;
 }
 
-.hero-walkers-cw {
+.hero-walkers-r1 {
   transform: translate3d(
-    calc(var(--hero-scroll, 0) * 22px),
-    calc(var(--hero-scroll, 0) * 4px),
+    calc(var(--hero-scroll, 0) * 88 * var(--hero-px)),
+    calc(var(--hero-scroll, 0) * -12 * var(--hero-px)),
     0
   );
   will-change: transform;
 }
 
-.hero-walkers-ccw {
+.hero-walkers-r2 {
   transform: translate3d(
-    calc(var(--hero-scroll, 0) * -20px),
-    calc(var(--hero-scroll, 0) * -3px),
+    calc(var(--hero-scroll, 0) * 78 * var(--hero-px)),
+    calc(
+      (var(--hero-scroll, 0) * 8 + var(--hero-arc, 0) * -6) * var(--hero-px)
+    ),
     0
   );
   will-change: transform;
 }
 
-.hero-walkers-left {
+.hero-walkers-r3 {
   transform: translate3d(
-    calc(var(--hero-scroll, 0) * 2px),
-    calc(var(--hero-scroll, 0) * -12px),
+    calc(var(--hero-scroll, 0) * 58 * var(--hero-px)),
+    calc(var(--hero-scroll, 0) * 24 * var(--hero-px)),
     0
   );
   will-change: transform;
+}
+
+.hero-walkers-outer {
+  transform: translate3d(
+    calc(var(--hero-scroll, 0) * 16 * var(--hero-px)),
+    calc(var(--hero-scroll, 0) * -104 * var(--hero-px)),
+    0
+  );
+  will-change: transform;
+}
+
+.hero-walkers-fa {
+  transform: translate3d(
+    calc(var(--hero-scroll, 0) * 96 * var(--hero-px)),
+    calc(var(--hero-scroll, 0) * 68 * var(--hero-px)),
+    0
+  );
+  will-change: transform;
+}
+
+.hero-walkers-fb {
+  transform: translate3d(
+    calc(var(--hero-scroll, 0) * -110 * var(--hero-px)),
+    calc(var(--hero-scroll, 0) * -22 * var(--hero-px)),
+    0
+  );
+  will-change: transform;
+}
+
+/* Tactile 5-step architectural scroll indicator */
+.hero-scroll-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+}
+
+.hero-scroll-step {
+  width: 0.875rem;
+  height: 2px;
+  background-color: rgba(246, 244, 240, 0.28);
+  transition: background-color 180ms var(--ease-editorial);
+}
+
+.hero-scroll-step[data-active='true'] {
+  background-color: var(--palette-bronze-dark);
 }
 }
 
@@ -648,12 +711,26 @@
     animation: none !important;
   }
 
+  .hero-pin-track {
+    --hero-pin-distance: 0px !important;
+    height: 100svh !important;
+  }
+
   .hero-parallax-canvas,
-  .hero-walkers-cw,
-  .hero-walkers-ccw,
-  .hero-walkers-left {
+  .hero-parallax-layer,
+  .hero-walkers-r1,
+  .hero-walkers-r2,
+  .hero-walkers-r3,
+  .hero-walkers-outer,
+  .hero-walkers-fa,
+  .hero-walkers-fb {
     transform: none !important;
+    transition: none !important;
     will-change: auto !important;
+  }
+
+  .hero-scroll-steps {
+    display: none;
   }
 
   .service-row:hover .service-row-title,

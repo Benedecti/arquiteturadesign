@@ -113,28 +113,38 @@ const supportsScrollTimeline =
 
 const heroParallaxStage = document.getElementById('hero-parallax-stage');
 const heroParallaxSection = document.getElementById('inicio');
+const heroStepEls = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-step]'));
 
 let scrollTicking = false;
 let cachedMaxScroll = 1;
-let cachedHeroHeight = 1;
+let cachedPinDistance = 0;
 
 function measureMaxScroll() {
   cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  cachedHeroHeight = Math.max(1, heroParallaxSection?.offsetHeight ?? window.innerHeight);
+  cachedPinDistance = Math.max(
+    0,
+    (heroParallaxSection?.offsetHeight ?? window.innerHeight) - window.innerHeight
+  );
 }
 
 function updateScrollUI() {
   const y = window.scrollY;
   if (header) {
-    header.dataset.scrolled = y > 56 ? 'true' : 'false';
+    header.dataset.scrolled = y > cachedPinDistance + 48 ? 'true' : 'false';
   }
   if (progressBar && !supportsScrollTimeline) {
     const ratio = Math.min(1, Math.max(0, y / cachedMaxScroll));
     progressBar.style.setProperty('--scroll-progress', ratio.toFixed(4));
   }
-  if (heroParallaxStage && !prefersReducedMotion.matches && y <= cachedHeroHeight * 1.25) {
-    const heroRatio = Math.min(1, Math.max(0, y / cachedHeroHeight));
+  if (heroParallaxStage && cachedPinDistance > 0 && !prefersReducedMotion.matches) {
+    const heroRatio = Math.min(1, Math.max(0, y / cachedPinDistance));
+    const heroArc = 4 * heroRatio * (1 - heroRatio);
     heroParallaxStage.style.setProperty('--hero-scroll', heroRatio.toFixed(4));
+    heroParallaxStage.style.setProperty('--hero-arc', heroArc.toFixed(4));
+    const activeSteps = Math.min(5, Math.floor(heroRatio * 5 + 0.08));
+    heroStepEls.forEach((el, idx) => {
+      el.dataset.active = idx < activeSteps ? 'true' : 'false';
+    });
   }
   scrollTicking = false;
 }
