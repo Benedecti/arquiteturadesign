@@ -977,6 +977,14 @@ contactForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const formData = new FormData(contactForm);
+  const isBot =
+    Boolean(formData.get('botcheck')) ||
+    String(formData.get('_honey') ?? '').trim().length > 0;
+  if (isBot) {
+    contactForm.reset();
+    return;
+  }
+
   const nome = String(formData.get('nome') ?? '').trim();
   const email = String(formData.get('email') ?? '').trim();
   const assunto = String(formData.get('assunto') ?? '').trim();
@@ -1000,6 +1008,7 @@ contactForm?.addEventListener('submit', async (e) => {
     return;
   }
 
+  const formEmail = contactForm.dataset.formEmail?.trim() ?? '';
   const web3Key = contactForm.dataset.web3formsKey?.trim() ?? '';
   const phoneDisplay = contactForm.dataset.phoneDisplay ?? '(13) 3271-8264';
   const phoneHref = contactForm.dataset.phoneHref ?? 'tel:+551332718264';
@@ -1018,16 +1027,17 @@ contactForm?.addEventListener('submit', async (e) => {
         external: true,
       });
     }
-    if (publicEmail) {
+    const targetEmail = publicEmail || formEmail;
+    if (targetEmail) {
       list.push({
         label: 'Abrir rascunho de e-mail',
-        href: `mailto:${publicEmail}?subject=${encodeURIComponent(assunto || 'Contato — Arquitetura & Design')}&body=${encodeURIComponent(summaryText)}`,
+        href: `mailto:${targetEmail}?subject=${encodeURIComponent(assunto || 'Contato — Arquitetura & Design')}&body=${encodeURIComponent(summaryText)}`,
       });
     }
     return list;
   };
 
-  if (!web3Key) {
+  if (!web3Key && !formEmail) {
     showFeedback(
       'Solicitação registrada para envio direto',
       `Obrigado, ${nome}! O envio automático do formulário será ativado assim que a chave Web3Forms do escritório for conectada. Para atendimento imediato, fale diretamente pelo telefone ${phoneDisplay}.`,
@@ -1042,31 +1052,78 @@ contactForm?.addEventListener('submit', async (e) => {
   }
 
   try {
-    const payload = new FormData();
-    payload.append('access_key', web3Key);
-    payload.append('subject', assunto || `Novo contato pelo site — ${nome}`);
-    payload.append('from_name', nome);
-    payload.append('replyto', email);
-    payload.append('nome', nome);
-    payload.append('email', email);
-    payload.append('assunto', assunto);
-    payload.append('mensagem', mensagem);
+    if (web3Key) {
+      const payload = new FormData();
+      payload.append('access_key', web3Key);
+      payload.append('subject', assunto || `Novo contato pelo site — ${nome}`);
+      payload.append('from_name', nome);
+      payload.append('replyto', email);
+      payload.append('nome', nome);
+      payload.append('email', email);
+      payload.append('assunto', assunto);
+      payload.append('mensagem', mensagem);
 
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: payload,
-    });
-    const json = (await res.json()) as { success?: boolean };
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: payload,
+      });
+      const json = (await res.json()) as { success?: boolean };
 
-    if (res.ok && json.success) {
-      contactForm.reset();
-      showFeedback(
-        'Mensagem enviada com sucesso',
-        'Obrigado por entrar em contato. Retornaremos em breve — enquanto isso, fique à vontade para rever a galeria de projetos.',
-        [{ label: 'Rever portfólio ↑', href: '#projetos' }]
-      );
+      if (res.ok && json.success) {
+        contactForm.reset();
+        showFeedback(
+          'Mensagem enviada com sucesso',
+          'Obrigado por entrar em contato. Retornaremos em breve — enquanto isso, fique à vontade para rever a galeria de projetos.',
+          [{ label: 'Rever portfólio ↑', href: '#projetos' }]
+        );
+      } else {
+        throw new Error('Web3Forms error');
+      }
     } else {
-      throw new Error('Web3Forms error');
+      const subjectLine = assunto
+        ? `${assunto} — ${nome} (Arquitetura & Design)`
+        : `Novo contato pelo site — ${nome}`;
+
+      const res = await fetch(`https://formsubmit.co/ajax/${formEmail}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          Nome: nome,
+          'E-mail': email,
+          email,
+          Assunto: assunto || 'Consulta pelo site',
+          Mensagem: mensagem || '(Sem mensagem adicional)',
+          _subject: subjectLine,
+          _replyto: email,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+      const json = (await res.json()) as { success?: boolean | string; message?: string };
+      const isSuccess = json.success === true || json.success === 'true';
+      const msgLower = String(json.message ?? '').toLowerCase();
+      const needsActivation = msgLower.includes('activation') || msgLower.includes('activate');
+
+      if (res.ok && isSuccess) {
+        contactForm.reset();
+        showFeedback(
+          'Mensagem enviada com sucesso',
+          'Obrigado por entrar em contato. Sua mensagem foi enviada ao escritório e retornaremos em breve — enquanto isso, fique à vontade para rever a galeria de projetos.',
+          [{ label: 'Rever portfólio ↑', href: '#projetos' }]
+        );
+      } else if (needsActivation) {
+        contactForm.reset();
+        showFeedback(
+          'Mensagem encaminhada — ativação única pendente',
+          'Sua mensagem foi registrada! Para liberar o recebimento automático neste domínio, basta clicar uma única vez em "Activate Form" no e-mail de confirmação enviado pelo FormSubmit para a caixa de entrada (ou spam) do escritório.',
+          buildFallbackActions()
+        );
+      } else {
+        throw new Error(json.message || 'FormSubmit error');
+      }
     }
   } catch {
     showFeedback(

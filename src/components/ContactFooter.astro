@@ -100,6 +100,9 @@ const hasEmail = Boolean(contact.publicEmail);
         <form
           id="contact-form"
           class="flex flex-col gap-7 bg-[var(--palette-charcoal-elev)]/55 border border-[var(--hairline-dark)] p-6 sm:p-10"
+          action={CLIENT_CONFIG.formRecipientEmail ? `https://formsubmit.co/${CLIENT_CONFIG.formRecipientEmail}` : undefined}
+          method="POST"
+          data-form-email={CLIENT_CONFIG.formRecipientEmail ?? ''}
           data-web3forms-key={CLIENT_CONFIG.web3formsAccessKey ?? ''}
           data-phone-display={contact.phone_display}
           data-phone-href={contact.phone_href}
@@ -107,8 +110,11 @@ const hasEmail = Boolean(contact.publicEmail);
           data-public-email={CLIENT_CONFIG.publicEmail ?? ''}
           novalidate
         >
-          {/* Honeypot anti-spam para Web3Forms */}
+          {/* Honeypots anti-spam (Web3Forms & FormSubmit) e configuracao FormSubmit */}
           <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
 
           {contact.form.fields.map((field) => (
             <div class="flex flex-col">

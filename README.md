@@ -33,8 +33,9 @@ ASTRO_SITE=https://benedecti.github.io ASTRO_BASE=/arquiteturadesign npm run bui
 Edite apenas o arquivo `src/data/site.ts` para ativar recursos opcionais sem alterar componentes:
 
 - `whatsappNumber`: preencha no formato internacional sem símbolos (ex.: `'5513999999999'`) para ativar os botões de WhatsApp e links contextuais nos projetos.
-- `web3formsAccessKey`: cole sua chave gratuita do [Web3Forms](https://web3forms.com/) para receber os envios do formulário `#contato` por e-mail.
-- `publicEmail`: endereço de e-mail exibido publicamente no rodapé e na seção de contato.
+- `formRecipientEmail`: e-mail de destino ativo do formulário `#contato` via [FormSubmit](https://formsubmit.co/) AJAX (atualmente `'arquiteturadesign.ilka@gmail.com'`, gratuito e sem backend; exige clicar uma única vez em *"Activate Form"* no e-mail de confirmação enviado no primeiro disparo de cada domínio).
+- `web3formsAccessKey`: opcional — se preenchida com uma chave do [Web3Forms](https://web3forms.com/), substitui automaticamente o envio pelo FormSubmit.
+- `publicEmail`: endereço de e-mail exibido publicamente no rodapé e na seção de contato (`null` por padrão).
 
 ## Migração do Wix e Deploy em Produção
 

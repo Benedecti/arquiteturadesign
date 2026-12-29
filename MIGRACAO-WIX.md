@@ -118,17 +118,18 @@ Todas as integrações externas ficam centralizadas em **um único arquivo**: [`
 ```ts
 export const CLIENT_CONFIG = {
   whatsappNumber: '5513999999999', // DDI + DDD + número (apenas dígitos)
-  web3formsAccessKey: 'SEU-ACCESS-KEY-WEB3FORMS', // Chave gratuita do Web3Forms
+  formRecipientEmail: 'arquiteturadesign.ilka@gmail.com', // Ativo via FormSubmit AJAX
+  web3formsAccessKey: null, // Opcional: sobrescreve o FormSubmit se preenchida
   publicEmail: 'contato@arquiteturadesign.arq.br', // E-mail visível no rodapé/contato
 };
 ```
 
 - **WhatsApp (`whatsappNumber`):** enquanto estiver `null`, nenhum link `wa.me` falso é exibido (o botão usa o telefone fixo `(13) 3271-8264`). Assim que o número real for preenchido, o botão concierge em `#contato`, o botão flutuante e o botão contextual dentro do modal de cada projeto são ativados automaticamente.
-- **Formulário gratuito (`web3formsAccessKey`):**
-  1. Acesse [web3forms.com](https://web3forms.com/) e informe o e-mail de destino (ex.: `contato@arquiteturadesign.arq.br`).
-  2. Copie a `access_key` pública recebida por e-mail e cole em `web3formsAccessKey`.
-  3. O formulário já possui campo honeypot anti-spam (`botcheck`), validação client-side acessível e feedback de envio/fallback.
-  4. *Alternativa (Formspree):* se preferir **Formspree** (plano gratuito até 50 envios/mês), crie um endpoint `https://formspree.io/f/<id>` e aponte o `fetch` / `action` em `src/scripts/main.ts` e `src/components/ContactFooter.astro` — sem nenhuma mudança de servidor.
+- **Formulário gratuito (`formRecipientEmail` — ativo via FormSubmit AJAX):**
+  1. Já está configurado para enviar direto para **`arquiteturadesign.ilka@gmail.com`** via `https://formsubmit.co/ajax/arquiteturadesign.ilka@gmail.com` (sem chave e sem backend).
+  2. No **primeiro envio** feito a partir de cada domínio (ex.: `benedecti.github.io` e depois `arquiteturadesign.arq.br`), o FormSubmit envia um e-mail único com o botão **"Activate Form"** para a caixa de entrada (ou spam) de destino — basta clicar uma única vez para liberar todos os envios seguintes.
+  3. O formulário já possui honeypots anti-spam (`botcheck` e `_honey`), validação client-side acessível e feedback de envio/ativação/fallback.
+  4. *Alternativa opcional (`web3formsAccessKey` / Formspree):* se preferir **Web3Forms**, basta colar a `access_key` gratuita em `web3formsAccessKey` (ela tem prioridade automática sobre o FormSubmit).
 - **E-mail público (`publicEmail`):** enquanto permanecer `null`, nenhum e-mail inventado aparece na página. Ao preencher, o `mailto:` é renderizado automaticamente no `#contato`.
 
 Após editar `src/data/site.ts`, rode `npm run build` (ou faça `git push` em `main` se conectado ao GitHub).

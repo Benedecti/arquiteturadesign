@@ -22,6 +22,14 @@ export const CLIENT_CONFIG = {
   web3formsAccessKey: null as string | null,
 
   /**
+   * E-mail de destino do formulario #contato via FormSubmit AJAX
+   * (https://formsubmit.co/ajax/<email>) — gratuito e sem necessidade de chave/backend.
+   * Nota: no primeiro envio em cada dominio (ex.: GitHub Pages e depois arquiteturadesign.arq.br),
+   * o FormSubmit envia um e-mail unico com o botao "Activate Form" para confirmar a caixa postal.
+   */
+  formRecipientEmail: 'arquiteturadesign.ilka@gmail.com' as string | null,
+
+  /**
    * E-mail publico do escritorio, ex.: 'contato@arquiteturadesign.arq.br'.
    * Omitido da interface enquanto permanecer `null`.
    */
@@ -57,6 +65,7 @@ export const SITE_DATA = {
       'Olá, Ilka! Gostaria de conversar sobre um projeto de arquitetura e design.'
     ),
     publicEmail: CLIENT_CONFIG.publicEmail,
+    formRecipientEmail: CLIENT_CONFIG.formRecipientEmail,
     web3formsAccessKey: CLIENT_CONFIG.web3formsAccessKey,
   },
   portfolioMeta: {
