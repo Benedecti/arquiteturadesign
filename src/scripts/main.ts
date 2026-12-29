@@ -47,6 +47,10 @@ function initLenis() {
     syncTouch: false,
     touchMultiplier: 1,
     anchors: false,
+    virtualScroll: (data) => {
+      if (data.event.defaultPrevented) return false;
+      return true;
+    },
   });
 
   const raf = (time: number) => {
@@ -64,9 +68,40 @@ function startLenis() {
   lenis?.start();
 }
 
+const HERO_TOTAL_STEPS = 5;
+let heroStep = 0;
+let isHeroStepAnimating = false;
+let heroTweenRaf = 0;
+let heroLenisDoneTimer = 0;
+let isBypassingHeroPin = false;
+let bypassTimer = 0;
+let lastWheelTime = -1000;
+let lastWheelNormDelta = 0;
+let lastStepTime = -1000;
+
+function cancelHeroMotion() {
+  if (heroTweenRaf) {
+    cancelAnimationFrame(heroTweenRaf);
+    heroTweenRaf = 0;
+  }
+  if (heroLenisDoneTimer) {
+    clearTimeout(heroLenisDoneTimer);
+    heroLenisDoneTimer = 0;
+  }
+  isHeroStepAnimating = false;
+}
+
 function scrollToTarget(target: string | HTMLElement) {
   const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
   if (!el) return;
+
+  cancelHeroMotion();
+  isBypassingHeroPin = true;
+  if (bypassTimer) clearTimeout(bypassTimer);
+  bypassTimer = window.setTimeout(() => {
+    isBypassingHeroPin = false;
+  }, 1250);
+  heroStep = el.id === 'inicio' ? 0 : HERO_TOTAL_STEPS;
 
   if (lenis && !prefersReducedMotion.matches) {
     lenis.scrollTo(el, { offset: 0, duration: 1.05 });
@@ -75,6 +110,7 @@ function scrollToTarget(target: string | HTMLElement) {
   }
 }
 
+window.addEventListener('wheel', onHeroWheel, { capture: true, passive: false });
 initLenis();
 
 prefersReducedMotion.addEventListener('change', (event) => {
@@ -104,7 +140,7 @@ document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) =>
 });
 
 // ---------------------------------------------------------------------------
-// 2. Reading Progress Bar fallback & Header scrolled state
+// 2. Reading Progress Bar fallback, Header scrolled state & 5-Scroll Hero Stage
 // ---------------------------------------------------------------------------
 const header = document.getElementById('site-header');
 const progressBar = document.querySelector<HTMLElement>('.reading-progress');
@@ -114,6 +150,7 @@ const supportsScrollTimeline =
 const heroParallaxStage = document.getElementById('hero-parallax-stage');
 const heroParallaxSection = document.getElementById('inicio');
 const heroStepEls = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-step]'));
+const heroStepCounter = document.getElementById('hero-step-counter');
 
 let scrollTicking = false;
 let cachedMaxScroll = 1;
@@ -127,6 +164,26 @@ function measureMaxScroll() {
   );
 }
 
+function applyHeroVisualProgress(ratio: number, y: number) {
+  if (!heroParallaxStage) return;
+  const clamped = Math.min(1, Math.max(0, ratio));
+  const arc = 4 * clamped * (1 - clamped);
+  heroParallaxStage.style.setProperty('--hero-scroll', clamped.toFixed(4));
+  heroParallaxStage.style.setProperty('--hero-arc', arc.toFixed(4));
+
+  const activeSteps =
+    cachedPinDistance > 0 && y >= cachedPinDistance - 4
+      ? HERO_TOTAL_STEPS
+      : Math.min(HERO_TOTAL_STEPS, Math.max(0, Math.round(clamped * HERO_TOTAL_STEPS)));
+
+  heroStepEls.forEach((el, idx) => {
+    el.dataset.active = idx < activeSteps ? 'true' : 'false';
+  });
+  if (heroStepCounter) {
+    heroStepCounter.textContent = `${activeSteps} / ${HERO_TOTAL_STEPS}`;
+  }
+}
+
 function updateScrollUI() {
   const y = window.scrollY;
   if (header) {
@@ -136,17 +193,140 @@ function updateScrollUI() {
     const ratio = Math.min(1, Math.max(0, y / cachedMaxScroll));
     progressBar.style.setProperty('--scroll-progress', ratio.toFixed(4));
   }
-  if (heroParallaxStage && cachedPinDistance > 0 && !prefersReducedMotion.matches) {
+  if (heroParallaxStage && cachedPinDistance > 0) {
     const heroRatio = Math.min(1, Math.max(0, y / cachedPinDistance));
-    const heroArc = 4 * heroRatio * (1 - heroRatio);
-    heroParallaxStage.style.setProperty('--hero-scroll', heroRatio.toFixed(4));
-    heroParallaxStage.style.setProperty('--hero-arc', heroArc.toFixed(4));
-    const activeSteps = Math.min(5, Math.floor(heroRatio * 5 + 0.08));
-    heroStepEls.forEach((el, idx) => {
-      el.dataset.active = idx < activeSteps ? 'true' : 'false';
-    });
+    applyHeroVisualProgress(heroRatio, y);
+    if (!isHeroStepAnimating && !isBypassingHeroPin) {
+      if (y >= cachedPinDistance - 8) {
+        heroStep = HERO_TOTAL_STEPS;
+      } else if (y <= 4) {
+        heroStep = 0;
+      } else {
+        heroStep = Math.round(heroRatio * HERO_TOTAL_STEPS);
+      }
+    }
   }
   scrollTicking = false;
+}
+
+function animateHeroToStep(targetStep: number) {
+  if (cachedPinDistance <= 0) return;
+  cancelHeroMotion();
+  heroStep = Math.max(0, Math.min(HERO_TOTAL_STEPS, targetStep));
+  const targetY = Math.round((heroStep / HERO_TOTAL_STEPS) * cachedPinDistance);
+  isHeroStepAnimating = true;
+
+  if (lenis && !prefersReducedMotion.matches) {
+    lenis.scrollTo(targetY, {
+      immediate: false,
+      duration: 0.44,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+      force: true,
+      onComplete: () => {
+        if (heroLenisDoneTimer) {
+          clearTimeout(heroLenisDoneTimer);
+          heroLenisDoneTimer = 0;
+        }
+        isHeroStepAnimating = false;
+        updateScrollUI();
+      },
+    });
+    heroLenisDoneTimer = window.setTimeout(() => {
+      heroLenisDoneTimer = 0;
+      isHeroStepAnimating = false;
+      updateScrollUI();
+    }, 540);
+    return;
+  }
+
+  const startY = window.scrollY;
+  const deltaY = targetY - startY;
+  const duration = 360;
+  const startTime = performance.now();
+
+  const tick = (now: number) => {
+    const t = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const currentY = startY + deltaY * eased;
+    window.scrollTo(0, currentY);
+    applyHeroVisualProgress(currentY / cachedPinDistance, currentY);
+    if (header) {
+      header.dataset.scrolled = currentY > cachedPinDistance + 48 ? 'true' : 'false';
+    }
+    if (t < 1) {
+      heroTweenRaf = requestAnimationFrame(tick);
+    } else {
+      heroTweenRaf = 0;
+      window.scrollTo(0, targetY);
+      isHeroStepAnimating = false;
+      updateScrollUI();
+    }
+  };
+  heroTweenRaf = requestAnimationFrame(tick);
+}
+
+function onHeroWheel(e: WheelEvent) {
+  if (
+    !isFinePointer.matches ||
+    cachedPinDistance <= 0 ||
+    isMenuOpen ||
+    isDialogOpen ||
+    isBypassingHeroPin ||
+    e.ctrlKey ||
+    e.metaKey
+  ) {
+    return;
+  }
+
+  if (Math.abs(e.deltaY) < 2 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+    return;
+  }
+
+  const y = window.scrollY;
+  const dir = e.deltaY > 0 ? 1 : -1;
+  const now = performance.now();
+  const normDelta =
+    e.deltaMode === 1
+      ? Math.abs(e.deltaY) * 16
+      : e.deltaMode === 2
+        ? Math.abs(e.deltaY) * window.innerHeight
+        : Math.abs(e.deltaY);
+
+  const isNewGesture =
+    now - lastStepTime >= 320 &&
+    (now - lastWheelTime > 140 ||
+      normDelta > lastWheelNormDelta * 1.35 + 6 ||
+      (now - lastStepTime > 520 && normDelta >= 18));
+
+  if (dir === 1) {
+    if (heroStep >= HERO_TOTAL_STEPS && y >= cachedPinDistance - 8) {
+      return;
+    }
+    if (y < cachedPinDistance + 4) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (isNewGesture) {
+        lastStepTime = now;
+        animateHeroToStep(heroStep + 1);
+      }
+      lastWheelTime = now;
+      lastWheelNormDelta = normDelta;
+    }
+  } else {
+    if (heroStep === 0 && y <= 2) {
+      return;
+    }
+    if (y <= cachedPinDistance + 8) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (isNewGesture) {
+        lastStepTime = now;
+        animateHeroToStep(heroStep - 1);
+      }
+      lastWheelTime = now;
+      lastWheelNormDelta = normDelta;
+    }
+  }
 }
 
 window.addEventListener(
@@ -171,6 +351,14 @@ window.addEventListener(
 );
 requestAnimationFrame(() => {
   measureMaxScroll();
+  if (cachedPinDistance > 0) {
+    heroStep =
+      window.scrollY >= cachedPinDistance - 8
+        ? HERO_TOTAL_STEPS
+        : window.scrollY <= 4
+          ? 0
+          : Math.round((window.scrollY / cachedPinDistance) * HERO_TOTAL_STEPS);
+  }
   updateScrollUI();
 });
 
