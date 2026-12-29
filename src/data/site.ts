@@ -63,7 +63,6 @@ export const SITE_DATA = {
     eyebrow: editorialCopy.portfolio.eyebrow,
     title: editorialCopy.portfolio.title,
     intro: editorialCopy.portfolio.intro,
-    disclaimerSpecs: editorialCopy.portfolio.disclaimer_specs,
     categories: editorialCopy.portfolio.categories,
   },
 };
