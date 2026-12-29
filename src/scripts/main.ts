@@ -111,11 +111,16 @@ const progressBar = document.querySelector<HTMLElement>('.reading-progress');
 const supportsScrollTimeline =
   typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline: scroll()');
 
+const heroParallaxStage = document.getElementById('hero-parallax-stage');
+const heroParallaxSection = document.getElementById('inicio');
+
 let scrollTicking = false;
 let cachedMaxScroll = 1;
+let cachedHeroHeight = 1;
 
 function measureMaxScroll() {
   cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  cachedHeroHeight = Math.max(1, heroParallaxSection?.offsetHeight ?? window.innerHeight);
 }
 
 function updateScrollUI() {
@@ -126,6 +131,10 @@ function updateScrollUI() {
   if (progressBar && !supportsScrollTimeline) {
     const ratio = Math.min(1, Math.max(0, y / cachedMaxScroll));
     progressBar.style.setProperty('--scroll-progress', ratio.toFixed(4));
+  }
+  if (heroParallaxStage && !prefersReducedMotion.matches && y <= cachedHeroHeight * 1.25) {
+    const heroRatio = Math.min(1, Math.max(0, y / cachedHeroHeight));
+    heroParallaxStage.style.setProperty('--hero-scroll', heroRatio.toFixed(4));
   }
   scrollTicking = false;
 }

@@ -590,12 +590,70 @@
   border-color: var(--palette-bronze-dark);
   color: var(--palette-charcoal);
 }
+
+/* Guggenheim Hero 2.5D subtle walking parallax (GPU-composited) */
+.hero-parallax-stage {
+  --hero-scroll: 0;
+}
+
+.hero-parallax-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, calc(var(--hero-scroll, 0) * 16px), 0) scale(1.04);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hero-parallax-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-walkers-cw {
+  transform: translate3d(
+    calc(var(--hero-scroll, 0) * 22px),
+    calc(var(--hero-scroll, 0) * 4px),
+    0
+  );
+  will-change: transform;
+}
+
+.hero-walkers-ccw {
+  transform: translate3d(
+    calc(var(--hero-scroll, 0) * -20px),
+    calc(var(--hero-scroll, 0) * -3px),
+    0
+  );
+  will-change: transform;
+}
+
+.hero-walkers-left {
+  transform: translate3d(
+    calc(var(--hero-scroll, 0) * 2px),
+    calc(var(--hero-scroll, 0) * -12px),
+    0
+  );
+  will-change: transform;
+}
 }
 
 /* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue-line {
     animation: none !important;
+  }
+
+  .hero-parallax-canvas,
+  .hero-walkers-cw,
+  .hero-walkers-ccw,
+  .hero-walkers-left {
+    transform: none !important;
+    will-change: auto !important;
   }
 
   .service-row:hover .service-row-title,

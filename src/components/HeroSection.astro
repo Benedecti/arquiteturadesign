@@ -1,21 +1,44 @@
 ---
 import { getImage } from 'astro:assets';
-import heroImage from '../assets/hero/guggenheim-hero.jpg';
+import heroCleanImage from '../assets/hero/guggenheim-hero-clean.jpg';
+import walkersCwImage from '../assets/hero/guggenheim-walkers-cw.png';
+import walkersCcwImage from '../assets/hero/guggenheim-walkers-ccw.png';
+import walkersLeftImage from '../assets/hero/guggenheim-walkers-left.png';
+import parapetsOccluderImage from '../assets/hero/guggenheim-parapets-occluder.png';
 import { SITE_DATA } from '../data/site';
 
 const { hero } = SITE_DATA;
 
 const heroWidths = [480, 640, 960, 1280, 1440, 1800];
+const layerWidths = [960, 1440, 1800];
 
-const [avifSet, webpSet, jpgFallback] = await Promise.all([
-  Promise.all(
-    heroWidths.map((w) => getImage({ src: heroImage, width: w, format: 'avif', quality: 52 }))
-  ),
-  Promise.all(
-    heroWidths.map((w) => getImage({ src: heroImage, width: w, format: 'webp', quality: 76 }))
-  ),
-  getImage({ src: heroImage, width: 1280, format: 'jpeg', quality: 78 }),
-]);
+const buildAlphaLayer = async (src: typeof walkersCwImage) => {
+  const [webpSet, fallback] = await Promise.all([
+    Promise.all(
+      layerWidths.map((w) => getImage({ src, width: w, format: 'webp', quality: 82 }))
+    ),
+    getImage({ src, width: 1280, format: 'webp', quality: 82 }),
+  ]);
+  return {
+    webpSrcset: webpSet.map((img, i) => `${img.src} ${layerWidths[i]}w`).join(', '),
+    fallbackSrc: fallback.src,
+  };
+};
+
+const [avifSet, webpSet, jpgFallback, layerCw, layerCcw, layerLeft, layerOccluder] =
+  await Promise.all([
+    Promise.all(
+      heroWidths.map((w) => getImage({ src: heroCleanImage, width: w, format: 'avif', quality: 52 }))
+    ),
+    Promise.all(
+      heroWidths.map((w) => getImage({ src: heroCleanImage, width: w, format: 'webp', quality: 76 }))
+    ),
+    getImage({ src: heroCleanImage, width: 1280, format: 'jpeg', quality: 78 }),
+    buildAlphaLayer(walkersCwImage),
+    buildAlphaLayer(walkersCcwImage),
+    buildAlphaLayer(walkersLeftImage),
+    buildAlphaLayer(parapetsOccluderImage),
+  ]);
 
 const avifSrcset = avifSet.map((img, i) => `${img.src} ${heroWidths[i]}w`).join(', ');
 const webpSrcset = webpSet.map((img, i) => `${img.src} ${heroWidths[i]}w`).join(', ');
@@ -25,21 +48,75 @@ const webpSrcset = webpSet.map((img, i) => `${img.src} ${heroWidths[i]}w`).join(
   id="inicio"
   class="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-end bg-[var(--palette-charcoal)] text-[var(--palette-alabaster)]"
 >
-  <div class="absolute inset-0 z-0">
-    <picture class="block w-full h-full">
-      <source type="image/avif" srcset={avifSrcset} sizes="100vw" />
-      <source type="image/webp" srcset={webpSrcset} sizes="100vw" />
-      <img
-        src={jpgFallback.src}
-        width={heroImage.width}
-        height={heroImage.height}
-        alt={hero.image.alt}
-        loading="eager"
-        fetchpriority="high"
-        decoding="sync"
-        class="w-full h-full object-cover object-center"
-      />
-    </picture>
+  <div id="hero-parallax-stage" class="hero-parallax-stage absolute inset-0 z-0 overflow-hidden">
+    <div class="hero-parallax-canvas">
+      <picture class="block w-full h-full">
+        <source type="image/avif" srcset={avifSrcset} sizes="100vw" />
+        <source type="image/webp" srcset={webpSrcset} sizes="100vw" />
+        <img
+          src={jpgFallback.src}
+          width={heroCleanImage.width}
+          height={heroCleanImage.height}
+          alt={hero.image.alt}
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+          class="w-full h-full object-cover object-center"
+        />
+      </picture>
+
+      <picture class="hero-parallax-layer hero-walkers-cw" aria-hidden="true">
+        <source type="image/webp" srcset={layerCw.webpSrcset} sizes="100vw" />
+        <img
+          src={layerCw.fallbackSrc}
+          width={heroCleanImage.width}
+          height={heroCleanImage.height}
+          alt=""
+          loading="eager"
+          decoding="async"
+          class="w-full h-full object-cover object-center"
+        />
+      </picture>
+
+      <picture class="hero-parallax-layer hero-walkers-ccw" aria-hidden="true">
+        <source type="image/webp" srcset={layerCcw.webpSrcset} sizes="100vw" />
+        <img
+          src={layerCcw.fallbackSrc}
+          width={heroCleanImage.width}
+          height={heroCleanImage.height}
+          alt=""
+          loading="eager"
+          decoding="async"
+          class="w-full h-full object-cover object-center"
+        />
+      </picture>
+
+      <picture class="hero-parallax-layer hero-walkers-left" aria-hidden="true">
+        <source type="image/webp" srcset={layerLeft.webpSrcset} sizes="100vw" />
+        <img
+          src={layerLeft.fallbackSrc}
+          width={heroCleanImage.width}
+          height={heroCleanImage.height}
+          alt=""
+          loading="eager"
+          decoding="async"
+          class="w-full h-full object-cover object-center"
+        />
+      </picture>
+
+      <picture class="hero-parallax-layer hero-parapets-occluder" aria-hidden="true">
+        <source type="image/webp" srcset={layerOccluder.webpSrcset} sizes="100vw" />
+        <img
+          src={layerOccluder.fallbackSrc}
+          width={heroCleanImage.width}
+          height={heroCleanImage.height}
+          alt=""
+          loading="eager"
+          decoding="async"
+          class="w-full h-full object-cover object-center"
+        />
+      </picture>
+    </div>
     <div
       class="absolute inset-0 pointer-events-none"
       style="background: linear-gradient(180deg, rgba(23,22,20,0.72) 0%, rgba(23,22,20,0.28) 26%, rgba(23,22,20,0.62) 52%, rgba(23,22,20,0.88) 100%);"
