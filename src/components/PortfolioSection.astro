@@ -7,14 +7,14 @@ const { portfolioMeta } = SITE_DATA;
 
 const renderedProjects = await Promise.all(
   PORTFOLIO_PROJECTS.map(async (project) => {
-    const widths = [400, 720, Math.min(project.cover.width, 900)].filter(
+    const widths = [400, 720, Math.min(project.cover.width, 1080)].filter(
       (v, i, a) => a.indexOf(v) === i && v <= project.cover.width
     );
     if (widths.length === 0) widths.push(project.cover.width);
 
     const [avifSet, webpSet, fallback] = await Promise.all([
-      Promise.all(widths.map((w) => getImage({ src: project.cover.image, width: w, format: 'avif', quality: 52 }))),
-      Promise.all(widths.map((w) => getImage({ src: project.cover.image, width: w, format: 'webp', quality: 78 }))),
+      Promise.all(widths.map((w) => getImage({ src: project.cover.image, width: w, format: 'avif', quality: 54 }))),
+      Promise.all(widths.map((w) => getImage({ src: project.cover.image, width: w, format: 'webp', quality: 80 }))),
       getImage({ src: project.cover.image, width: Math.min(project.cover.width, 800), format: 'jpeg', quality: 78 }),
     ]);
 

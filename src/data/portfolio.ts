@@ -16,7 +16,8 @@ function resolveProjectImage(rawOrTrimmedPath: string): ImageMetadata {
     throw new Error(`Invalid asset path: ${rawOrTrimmedPath}`);
   }
   const key = `../assets/${rel}`;
-  const mod = projectAssetModules[key];
+  const jpgKey = key.replace(/\.(png|jpeg)$/i, '.jpg');
+  const mod = projectAssetModules[key] ?? projectAssetModules[jpgKey];
   if (!mod?.default) {
     throw new Error(`Asset not found in src/assets: ${key}`);
   }
@@ -139,12 +140,12 @@ export async function buildLightboxPayload(): Promise<LightboxProjectPayload[]> 
     PORTFOLIO_PROJECTS.map(async (project) => {
       const optimizedPhotos: LightboxPhotoPayload[] = await Promise.all(
         project.photos.map(async (photo) => {
-          const targetWidth = Math.min(photo.width, 900);
+          const targetWidth = Math.min(photo.width, 1200);
           const thumbWidth = Math.min(photo.width, 160);
 
           const [avif, webp, thumbWebp] = await Promise.all([
-            getImage({ src: photo.image, width: targetWidth, format: 'avif', quality: 52 }),
-            getImage({ src: photo.image, width: targetWidth, format: 'webp', quality: 78 }),
+            getImage({ src: photo.image, width: targetWidth, format: 'avif', quality: 56 }),
+            getImage({ src: photo.image, width: targetWidth, format: 'webp', quality: 80 }),
             getImage({ src: photo.image, width: thumbWidth, format: 'webp', quality: 68 }),
           ]);
 
