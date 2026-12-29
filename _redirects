@@ -1,0 +1,64 @@
+# Redirecionamentos 301 — Cloudflare Pages (arquiteturadesign.arq.br)
+# Sem regras wildcard /* para preservar /_astro/*, /llms.txt, /robots.txt,
+# /sitemap.xml, /sitemap-index.xml, /favicon.svg e /og-cover.jpg.
+
+# ── Rotas legadas exatas do Wix (sem e com prefixo /arquiteta-ilka/) ─────────
+/home / 301
+/home/ / 301
+/arquiteta-ilka / 301
+/arquiteta-ilka/ / 301
+/arquiteta-ilka/home / 301
+/arquiteta-ilka/home/ / 301
+
+# Popup de agradecimento de contato do Wix (o8yxz / popup-o8yxz)
+/popup-o8yxz /#contato 301
+/popup-o8yxz/ /#contato 301
+/arquiteta-ilka/popup-o8yxz /#contato 301
+/arquiteta-ilka/popup-o8yxz/ /#contato 301
+
+# Infraestrutura legada de sitemap/robots do Wix
+/pages-sitemap.xml /sitemap.xml 301
+/arquiteta-ilka/pages-sitemap.xml /sitemap.xml 301
+/arquiteta-ilka/sitemap.xml /sitemap.xml 301
+/arquiteta-ilka/robots.txt /robots.txt 301
+
+# ── Aliases comuns de sites de arquitetura legados ───────────────────────────
+/contato /#contato 301
+/contato/ /#contato 301
+/arquiteta-ilka/contato /#contato 301
+/arquiteta-ilka/contato/ /#contato 301
+
+/sobre /#sobre 301
+/sobre/ /#sobre 301
+/arquiteta-ilka/sobre /#sobre 301
+/arquiteta-ilka/sobre/ /#sobre 301
+
+/arquiteta /#sobre 301
+/arquiteta/ /#sobre 301
+/arquiteta-ilka/arquiteta /#sobre 301
+/arquiteta-ilka/arquiteta/ /#sobre 301
+
+/projetos /#projetos 301
+/projetos/ /#projetos 301
+/arquiteta-ilka/projetos /#projetos 301
+/arquiteta-ilka/projetos/ /#projetos 301
+
+/galeria /#projetos 301
+/galeria/ /#projetos 301
+/arquiteta-ilka/galeria /#projetos 301
+/arquiteta-ilka/galeria/ /#projetos 301
+
+/portfolio /#projetos 301
+/portfolio/ /#projetos 301
+/arquiteta-ilka/portfolio /#projetos 301
+/arquiteta-ilka/portfolio/ /#projetos 301
+
+/especialidades /#servicos 301
+/especialidades/ /#servicos 301
+/arquiteta-ilka/especialidades /#servicos 301
+/arquiteta-ilka/especialidades/ /#servicos 301
+
+/servicos /#servicos 301
+/servicos/ /#servicos 301
+/arquiteta-ilka/servicos /#servicos 301
+/arquiteta-ilka/servicos/ /#servicos 301
